@@ -113,7 +113,7 @@ class Tank {
 
     if (health < 1350) {
       healDelay = 450;
-      healDelay -= 1;
+      healDelay--;
     }
 
     if (healDelay < 1) {
@@ -220,11 +220,11 @@ class Tank {
 
       // reload
       if (ammo == 0) {
-        BulletReloadTime -= 1;
+        BulletReloadTime--;
       }
 
       if (rocketAmmo == 0) {
-        RocketReloadTime -= 1;
+        RocketReloadTime--;
       }
 
       if (BulletReloadTime < 0) {
@@ -242,7 +242,7 @@ class Tank {
   void shoot() {
     if (shootType == 1) {
       if (ammo > 1) {
-        ammo -= 1;
+        ammo--;
         shootDelay = 25;
       } else {
         ammo = 0;
@@ -250,7 +250,7 @@ class Tank {
     }
     if (shootType == 2) {
       if (rocketAmmo > 1) {
-        rocketAmmo -= 1;
+        rocketAmmo--;
       } else {
         rocketAmmo = 0;
       }
