@@ -94,11 +94,6 @@ void draw() {
     } else if (menuScreen == 4) {
       creditsScreen();
     }
-
-    //Smoke needs to be more transparent and needs to be animated left to right
-    //(Can do that in the engine without downloading a video)
-
-    //image(menuSmokeTest, 0, -300);
   }
 
   if (play == true) {
@@ -138,9 +133,6 @@ void draw() {
         image(reloadMouse, mouseX, mouseY);
       }
     }
-
-    // Ammo thing on cursor
-    rectMode(CENTER);
   }
 
   // Bullet and Rocket activators
