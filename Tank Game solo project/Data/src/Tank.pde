@@ -230,13 +230,11 @@ class Tank {
       if (BulletReloadTime < 0) {
         BulletReloadTime = 200;
         ammo = 12;
-        println("Reloaded | Ammo left: " + ammo);
       }
 
       if (RocketReloadTime < 0) {
         RocketReloadTime = 350;
         rocketAmmo = 2;
-        println("Reloaded | " + rocketAmmo + " Rockets Left");
       }
     }
   }
@@ -245,19 +243,15 @@ class Tank {
     if (shootType == 1) {
       if (ammo > 1) {
         ammo -= 1;
-        println("Player Shot Bullet | Ammo left: " + ammo);
         shootDelay = 25;
       } else {
-        println("No Bullets left | Player Reloading Bullets...");
         ammo = 0;
       }
     }
     if (shootType == 2) {
       if (rocketAmmo > 1) {
-        println("Player Rocket Shot | Rockets left: 1");
         rocketAmmo -= 1;
       } else {
-        println("No Rockets left | Player Reloading Rockets...");
         rocketAmmo = 0;
       }
     }
