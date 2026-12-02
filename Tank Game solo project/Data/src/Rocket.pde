@@ -1,4 +1,5 @@
 class Rocket {
+  int rocketCount;
   float x, y, w, h, speed, angle, rocketDamage;
   PImage rocket;
 
@@ -7,9 +8,14 @@ class Rocket {
     this.y = y;
     w = 7;
     h = 20;
-    speed = 20;
     angle = player.turretAngle;
-    rocketDamage = 250;
+    if (rocketType == 1) {
+      rocketDamage = 250;
+      speed = 21;
+    } else if (rocketType == 2) {
+      rocketDamage = 225;
+      speed = 18;
+    }
 
     rocket = loadImage("Rocket.png");
   }
@@ -47,15 +53,6 @@ class Rocket {
     float d = dist(x, y, het.x, het.y);
     if (d < 40) {
       het.health -= rocketDamage;
-      return true;
-    }
-    return false;
-  }
-
-  boolean isHit(LightEnemy le) {
-    float d = dist(x, y, le.x, le.y);
-    if (d < 40) {
-      le.health -= rocketDamage;
       return true;
     }
     return false;
