@@ -1,35 +1,25 @@
-// Complexity | TankGame
 Tank player;
 HeavyEnemy H_enemy;
-LightEnemy L_enemy;
 Heal healthPack;
 
-//import processing.video.*;
-//Movie particleSample, legacyMovementSample, detailsSample, normalBulletSample, armorBulletSample, normalRocketSample, guidedRocketSample, DefaultArmorSample, explosiveArmorSample, heavyArmorSample;
+import processing.video.*;
+Movie particleSample, legacyMovementSample, detailsSample, normalBulletSample, armorBulletSample, normalRocketSample, guidedRocketSample, DefaultArmorSample, explosiveArmorSample, heavyArmorSample;
 
 import processing.sound.*;
 SoundFile shoot1, shoot2, shoot3, idle, move;
 
-PImage mouse, reloadMouse, defaultBullet, armorBullet, normalRocket, guidedRocket, defaultArmor, explosiveArmor, heavyArmor, plazaIcon, plaza, city1Icon, city1, city2Icon, city2, menuSmokeTest;
-int tankOffScreen, ax, ay, detailLevel, menuScreen, bulletType, rocketType, armorType, map;
+PImage mouse, reloadMouse, defaultBullet, armorBullet, defaultRocket, guidedRocket, defaultArmor, explosiveArmor, heavyArmor, plazaIcon, plaza, city1Icon, city1, city2Icon, city2;
+int tankOffScreen, ax, ay, detailLevel, menuScreen, bulletType, rocketType, armorType, map, rocketCount;
 boolean play, pause, legacyMovement, particles, sound;
 
 ArrayList<HeavyEnemy> H_enemies = new ArrayList<HeavyEnemy>();
-ArrayList<LightEnemy> L_enemies = new ArrayList<LightEnemy>();
 ArrayList<Heal> healPack = new ArrayList<Heal>();
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 ArrayList<Rocket> rockets = new ArrayList<Rocket>();
 ArrayList<Barrier> barriers = new ArrayList<Barrier>();
 
-
 void setup() {
   size(925, 925);
-  player = new Tank();
-  H_enemy = new HeavyEnemy(0, 0);
-  healthPack = new Heal();
-  H_enemies.add(new HeavyEnemy(int(random(width)), -60));
-  L_enemies.add(new LightEnemy(int(random(width)), -60));
-
   play = false;
   pause = false;
   legacyMovement = false;
@@ -45,6 +35,11 @@ void setup() {
   ax = mouseX + 15;
   ay = mouseY + 15;
 
+  player = new Tank();
+  H_enemy = new HeavyEnemy(0, 0);
+  healthPack = new Heal();
+  H_enemies.add(new HeavyEnemy(int(random(width)), -60));
+
   mouse = loadImage("crossHair.png");
   reloadMouse = loadImage("ReloadCrosshair.png");
   //plazaIcon = loadImage("");
@@ -53,15 +48,14 @@ void setup() {
   //city1 = loadImage("");
   //city2Icon = loadImage("");
   //city2 = loadImage("");
-  //menuSmokeTest = loadImage("");
 
-  //defaultBullet = loadImage("");
-  //armorBullet = loadImage("");
-  //normalRocket = loadImage("");
-  //guidedRocket = loadImage("");
-  //defaultArmor = loadImage("");
-  //explosiveArmor = loadImage("");
-  //heavyArmor = loadImage("");
+  defaultBullet = loadImage("DefaultBulletIcon.png");
+  armorBullet = loadImage("ArmorPiercingIcon.png");
+  defaultRocket = loadImage(""); // Remake Rocket model
+  guidedRocket = loadImage("");
+  defaultArmor = loadImage("");
+  explosiveArmor = loadImage("");
+  heavyArmor = loadImage("");
 
   //shoot1 = new SoundFile(this, "");
   //shoot2 = new SoundFile(this, "");
@@ -106,8 +100,6 @@ void draw() {
       //image(city1, 0, 0);
     } else if (map == 3) {
       //image(city2, 0, 0);
-    } else if (map == 4) {
-      //image();
     }
 
     // add enemies and health packs
@@ -133,9 +125,11 @@ void draw() {
         image(reloadMouse, mouseX, mouseY);
       }
     }
+
+    rectMode(CENTER);
+    //Put the Remade cursor logic all here
   }
 
-  // Bullet and Rocket activators
   for (int i = bullets.size() - 1; i >= 0; i--) {
     Bullet b = bullets.get(i);
     b.update();
@@ -148,10 +142,12 @@ void draw() {
 
   for (int i = rockets.size() - 1; i >= 0; i--) {
     Rocket r = rockets.get(i);
+    rocketCount = 1;
     r.update();
     r.display();
 
     if (r.isOffScreen()) {
+      rocketCount = 0;
       rockets.remove(i);
     }
   }
@@ -169,14 +165,21 @@ void mousePressed() {
           }
         } else if (player.shootType == 2) {
           if (player.rocketAmmo > 0) {
-            rockets.add(new Rocket(player.x, player.y));
-            player.shoot();
-            // shoot2.play();
+            if (rocketType == 2) {
+              if (rocketCount != 1) {
+                rockets.add(new Rocket(player.x, player.y));
+                player.shoot();
+                // shoot2.play();
+              }
+            } else {
+              rockets.add(new Rocket(player.x, player.y));
+              player.shoot();
+              // shoot2.play();
+            }
           }
         }
       }
     } else {
-      // Menu screen buttons
       if (menuScreen == 1) {
         if (mouseX > 20 && mouseX < 160 && mouseY > 768 && mouseY < 811) {
           menuScreen = 2;
@@ -188,7 +191,6 @@ void mousePressed() {
           menuScreen = 4;
         }
 
-        // Tank Specs buttons
         if (mouseX > 645 && mouseX < 720 && mouseY > 753 && mouseY < 778) {
           bulletType = 1;
         }
@@ -227,7 +229,7 @@ void mousePressed() {
         }
 
         if (mouseX > 200 && mouseX < 280 && mouseY > 360 && mouseY < 390) {
-          detailLevel -= 1;
+          detailLevel--;
           if (detailLevel < 1) {
             detailLevel = 3;
           }
@@ -237,7 +239,6 @@ void mousePressed() {
   }
 }
 
-// Ammo switch
 void mouseWheel (MouseEvent event) {
   if (play == true) {
     float e = event.getCount();
@@ -261,24 +262,24 @@ void keyPressed() {
     if (menuScreen == 1) {
       if (key == ENTER) play = true;
     } else if (menuScreen != 1) {
-      if (key == 'e') menuScreen = 1;
+      if (key == 'e' || key == 'E') menuScreen = 1;
     }
   }
 
   if (play == true) {
-    if (key == 'w') player.movingForward = true;
-    if (key == 's') player.movingBackward = true;
+    if (key == 'w' || key == 'W') player.movingForward = true;
+    if (key == 's' || key == 'S') player.movingBackward = true;
     if (keyCode == 38) player.movingForward = true;
     if (keyCode == 40) player.movingBackward = true;
 
     if (legacyMovement == true) {
-      if (key == 'a') player.movingLeft = true;
-      if (key == 'd') player.movingRight = true;
+      if (key == 'a' || key == 'A') player.movingLeft = true;
+      if (key == 'd' || key == 'D') player.movingRight = true;
       if (keyCode == 37) player.movingLeft = true;
       if (keyCode == 39) player.movingRight = true;
     } else {
-      if (key == 'a') player.turningLeft = true;
-      if (key == 'd') player.turningRight = true;
+      if (key == 'a' || key == 'A') player.turningLeft = true;
+      if (key == 'd' || key == 'D') player.turningRight = true;
       if (keyCode == 37) player.turningLeft = true;
       if (keyCode == 39) player.turningRight = true;
     }
@@ -286,7 +287,7 @@ void keyPressed() {
     if (keyCode == 49) player.shootType = 1;
     if (keyCode == 50) player.shootType = 2;
 
-    if (key == 'p') {
+    if (key == 'p' || key == 'P') {
       pause();
     }
   }
@@ -295,45 +296,49 @@ void keyPressed() {
 
 void keyReleased() {
   if (play == true) {
-    if (key == 'w') player.movingForward = false;
-    if (key == 's') player.movingBackward = false;
+    if (key == 'w' || key == 'W') player.movingForward = false;
+    if (key == 's' || key == 'S') player.movingBackward = false;
     if (keyCode == 38) player.movingForward = false;
     if (keyCode == 40) player.movingBackward = false;
 
     if (legacyMovement == true) {
-      if (key == 'a') player.movingLeft = false;
-      if (key == 'd') player.movingRight = false;
+      if (key == 'a' || key == 'A') player.movingLeft = false;
+      if (key == 'd' || key == 'D') player.movingRight = false;
       if (keyCode == 37) player.movingLeft = false;
       if (keyCode == 39) player.movingRight = false;
     } else {
-      if (key == 'a') player.turningLeft = false;
-      if (key == 'd') player.turningRight = false;
+      if (key == 'a' || key == 'A') player.turningLeft = false;
+      if (key == 'd' || key == 'D') player.turningRight = false;
       if (keyCode == 37) player.turningLeft = false;
       if (keyCode == 39) player.turningRight = false;
     }
   }
 }
 
+//Remake this
 void infoPanel() {
   textAlign(CENTER, CENTER);
   rectMode(CENTER);
   stroke(10);
   strokeWeight(2);
   fill(100, 100);
-  rect(75, 880, 137, 70, 10);
+  rect(75, 892, 137, 52, 10);
 
   fill(255);
   textSize(25);
-  text("Health: " + player.health, 75, 855);
-  if (player.ammo > 0) {
-    text("Ammo: " + player.ammo, 65, 875);
+  text("Health: " + player.health, 75, 880);
+  if (player.shootType == 1) {
+    if (player.ammo > 0) {
+      text("Ammo: " + player.ammo, 65, 900);
+    } else {
+      text("Reloading...", 72, 900);
+    }
   } else {
-    text("Reloading...", 72, 875);
-  }
-  if (player.rocketAmmo > 0) {
-    text("Rockets: " + player.rocketAmmo, 65, 895);
-  } else {
-    text("Reloading...", 72, 895);
+    if (player.rocketAmmo > 0) {
+      text("Rockets: " + player.rocketAmmo, 65, 900);
+    } else {
+      text("Reloading...", 72, 900);
+    }
   }
 }
 
@@ -382,23 +387,23 @@ void startScreen() {
 
   textSize(20);
   if (bulletType == 1) {
-    text("Default", 770, 745);
+    text("Default Bullets", 770, 745);
   } else if (bulletType == 2) {
     text("Armor Piercing", 770, 745);
   }
 
   if (rocketType == 1) {
-    text("Default", 780, 800);
+    text("Default Rockets", 780, 800);
   } else if (rocketType == 2) {
     text("Laser Guided", 780, 800);
   }
 
   if (armorType == 1) {
-    text("Default", 775, 855);
+    text("Default Armor", 775, 855);
   } else if (armorType == 2) {
-    text("Explosive", 775, 855);
+    text("Reactive Armor", 775, 855);
   } else if (armorType == 3) {
-    text("Heavy", 775, 855);
+    text("Heavy Armor", 775, 855);
   }
 
   textSize(18);
@@ -426,10 +431,32 @@ void startScreen() {
     text("Heavy armor plating with great stopping power. Sacrifices \nspeed for great overall protection. Has a longer time \nstopping and going.", 180, 830);
   }
 
-  //image(normalBullet, 0, 0);
-  //image(armorBullet, 0, 0);
-  //image(normalRocket, 0, 0);
-  //image(guidedRocket, 0, 0);
+  if (bulletType == 1) {
+    noTint();
+    image(defaultBullet, 655, 757);
+    tint(255, 140);
+    image(armorBullet, 745, 759);
+  } else {
+    tint(255, 140);
+    image(defaultBullet, 655, 757);
+    noTint();
+    image(armorBullet, 745, 759);
+  }
+  noTint();
+
+  //if (rocketType == 1) {
+  //  noTint();
+  //  image(defaultRocket, 655, 810);
+  //  tint(255, 127);
+  //  image(guidedRocket, 745, 810);
+  //} else {
+  //  tint(255, 127);
+  //  image(defaultRocket, 655, 810);
+  //  noTint();
+  //  image(guidedRocket, 745, 810);
+  //}
+  //noTint();
+
   //image(defaultArmor, 0, 0);
   //image(explosiveArmor, 0, 0);
   //image(heavyArmor, 0, 0);
@@ -437,88 +464,90 @@ void startScreen() {
   //image(plazaIcon, 200, 400);
   //image(city1Icon, 400, 400);
   //image(city2Icon, 600, 400);
-  //image
 }
 
 void settingsScreen() {
   menuScreen = 2;
   fill(100);
-  rect(200, 240, 200, 30, 5);
-  rect(200, 280, 100, 30, 5);
-  rect(200, 320, 77, 30, 5);
-  rect(200, 360, 80, 30, 5);
+  rect(200, 233, 280, 40, 5);
+  rect(200, 285, 135, 40, 5);
+  rect(200, 335, 105, 40, 5);
+  rect(200, 385, 110, 40, 5);
 
   fill(255);
-  textSize(75);
-  text("Settings", 132, 200);
+  textSize(85);
+  text("Settings", 100, 170);
 
   textSize(25);
-  text("Press E to go back", 50, 50);
+  text("Press E to go back", 150, 215);
 
+  textSize(35);
   text("Legacy movement", 205, 263);
+  text("Particles", 205, 315);
+  text("Sound", 205, 365);
+  text("Details", 205, 415);
+
+  textSize(30);
   if (legacyMovement == true) {
-    text("On", 410, 263);
+    text("On", 490, 263);
   } else {
-    text("Off", 410, 263);
+    text("Off", 490, 263);
   }
 
-  text("Particles", 205, 305);
   if (particles == true) {
-    text("On", 310, 305);
+    text("On", 350, 315);
   } else {
-    text("Off", 310, 305);
+    text("Off", 350, 315);
   }
 
-  text("Sound", 205, 345);
   if (sound == true) {
-    text("On", 285, 345);
+    text("On", 320, 365);
   } else {
-    text("Off", 285, 345);
+    text("Off", 320, 365);
   }
 
-  text("Details", 205, 385);
   if (detailLevel == 3) {
-    text("High", 290, 385);
+    text("High", 325, 415);
   } else if (detailLevel == 2) {
-    text("Medium", 290, 385);
+    text("Medium", 325, 415);
   } else if (detailLevel == 1) {
-    text("Low", 290, 385);
+    text("Low", 325, 415);
   }
 
   textSize(20);
-  if (mouseX > 200 && mouseX < 400 && mouseY > 240 && mouseY < 270) {
-    text("Legacy movement is a simpler version of movement.\nThis movement was used for the prototype of this game.\nApplies to enemy's movement too", 430, 320);
+  if (mouseX > 200 && mouseX < 480 && mouseY > 233 && mouseY < 273) {
+    text("Legacy movement is a simpler version of movement.\nThis movement was used for the prototype of this game.\nApplies to enemy's movement too", 430, 720);
   }
 
-  if (mouseX > 200 && mouseX < 300 && mouseY > 280 && mouseY < 310) {
-    text("Disabling particles will partially improve performance", 430, 320);
+  if (mouseX > 200 && mouseX < 385 && mouseY > 285 && mouseY < 325) {
+    text("Disabling particles will partially improve performance", 430, 720);
   }
 
-  if (mouseX > 200 && mouseX < 277 && mouseY > 320 && mouseY < 350) {
-    text("Disabling sounds will disable every single sound", 430, 320);
+  if (mouseX > 200 && mouseX < 305 && mouseY > 335 && mouseY < 375) {
+    text("Disabling sounds will disable every single sound", 430, 720);
   }
 
-  if (mouseX > 200 && mouseX < 280 && mouseY > 360 && mouseY < 390) {
-    text("How detailed you want the world to be. \nLower quality will partially improve performance", 430, 320);
+  if (mouseX > 200 && mouseX < 310 && mouseY > 385 && mouseY < 425) {
+    text("How detailed you want the world to be. \nLower quality will partially improve performance", 430, 720);
   }
 }
 
 void controlsScreen() {
   menuScreen = 3;
   fill(255);
-  textSize(75);
-  text("Controls", 132, 200);
+  textSize(85);
+  text("Controls", 100, 170);
 
-  textSize(30);
-  text("-WASD or arrow keys for movement", 200, 240);
-  text("-1 to switch to bullets", 200, 280);
-  text("-2 to switch to rockets", 200, 320);
-  text("-Left-click to shoot", 200, 360);
-  text("-Scroll to switch ammo type", 200, 400);
-  text("-Press P to pause the game", 200, 440);
+  textSize(35);
+  text("-WASD or arrow keys for movement", 220, 250);
+  text("-1 to switch to bullets", 220, 300);
+  text("-2 to switch to rockets", 220, 350);
+  text("-Left Click to shoot", 220, 400);
+  text("-Scroll to switch ammo type", 220, 450);
+  text("-Press P to pause the game", 220, 500);
 
   textSize(25);
-  text("Press E to go back", 50, 50);
+  text("Press E to go back", 150, 205);
 }
 
 void gameOver() {
@@ -538,22 +567,22 @@ void gameOver() {
 void creditsScreen() {
   menuScreen = 4;
   fill(255);
-  textSize(75);
-  text("Credits", 132, 200);
+  textSize(85);
+  text("Credits", 100, 170);
 
   textSize(50);
-  text("Creator", 200, 240);
-  text("Inspiration", 200, 330);
-  text("My Socials", 200, 425);
+  text("Creator", 200, 250);
+  text("Inspiration", 200, 350);
+  text("My Socials", 200, 455);
 
-  textSize(30);
-  text("-Complexity", 220, 270);
-  text("-Battlefield 6", 220, 365);
-  text("YouTube - Complexity_628", 220, 460);
-  text("Twitter - Complexity_ (Or @P0tat0pratguy)", 220, 530);
+  textSize(35);
+  text("-Complexity", 260, 295);
+  text("-Battlefield Series (Primarly BF6)", 260, 400);
+  text("YouTube - Complexity_628", 260, 510);
+  text("Twitter - Complexity_ (Or @P0tat0pratguy)", 260, 560);
 
   textSize(25);
-  text("Press E to go back", 50, 50);
+  text("Press E to go back", 150, 205);
 }
 
 void pause() {
