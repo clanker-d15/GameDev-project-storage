@@ -54,7 +54,7 @@ void setup() {
   defaultRocket = loadImage(""); // Remake Rocket model
   guidedRocket = loadImage("");
   defaultArmor = loadImage("");
-  explosiveArmor = loadImage("");
+  reactiveArmor = loadImage("");
   heavyArmor = loadImage("");
 
   //shoot1 = new SoundFile(this, "");
@@ -457,9 +457,29 @@ void startScreen() {
   //}
   //noTint();
 
-  //image(defaultArmor, 0, 0);
-  //image(explosiveArmor, 0, 0);
-  //image(heavyArmor, 0, 0);
+  //if (armorType == 1) {
+  //  noTint();
+  //  image(defaultArmor, 655, 810);
+  //  tint(255, 127);
+  //  image(reactiveArmor, 745, 810);
+  //  tint(255, 127);
+  //  image(heavyArmor, 745, 810);
+  //} else if (armorType == 2) {
+  //  tint(255, 127);
+  //  image(defaultArmor, 655, 810);
+  //  noTint();
+  //  image(reactiveArmor, 745, 810);
+  //  tint(255, 127);
+  //  image(heavyArmor, 745, 810);
+  //} else if (armorType == 3) {
+  //  tint(255, 127);
+  //  image(defaultArmor, 655, 810);
+  //  tint(255, 127);
+  //  image(reactiveArmor, 745, 810);
+  //  noTint();
+  //  image(heavyArmor, 745, 810);
+  //}
+  //noTint();
 
   //image(plazaIcon, 200, 400);
   //image(city1Icon, 400, 400);
