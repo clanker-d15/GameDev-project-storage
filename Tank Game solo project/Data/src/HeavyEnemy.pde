@@ -16,14 +16,15 @@ class HeavyEnemy {
     damage = 30;
     spotDistance = 550;
     stopDistance = 75;
-    base = loadImage("HeavyEnemyBase.png");
-    turret = loadImage("HeavyEnemyTurret.png");
     speed = 3;
     angle = HALF_PI;
     turretAngle = -HALF_PI;
     ammo = 12;
     BulletReloadTime = 190;
     shootDelay = 60;
+
+    base = loadImage("HeavyEnemyBase.png");
+    turret = loadImage("HeavyEnemyTurret.png");
   }
 
   // Member Methods
@@ -109,7 +110,7 @@ class HeavyEnemy {
     }
 
     if (ammo == 0) {
-      BulletReloadTime = BulletReloadTime - 1;
+      BulletReloadTime--;
       shootDelay = 0;
     }
 
@@ -124,7 +125,7 @@ class HeavyEnemy {
 
   void shoot() {
     if (ammo > 1) {
-      ammo = ammo - 1;
+      ammo--;
       println("Heavy enemy shot bullet | Heavy enemy ammo left: " + ammo);
     } else {
       println("Heavy enemy reloading...");
