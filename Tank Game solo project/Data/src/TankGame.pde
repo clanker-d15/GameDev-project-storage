@@ -536,15 +536,15 @@ void controlsScreen() {
   text("Controls", 100, 170);
 
   textSize(35);
-  text("-WASD or arrow keys for movement", 220, 250);
-  text("-1 to switch to bullets", 220, 300);
-  text("-2 to switch to rockets", 220, 350);
-  text("-Left Click to shoot", 220, 400);
-  text("-Scroll to switch ammo type", 220, 450);
-  text("-Press P to pause the game", 220, 500);
+  text("-WASD or arrow keys for movement", 220, 270);
+  text("-1 to switch to bullets", 220, 320);
+  text("-2 to switch to rockets", 220, 370);
+  text("-Left Click to shoot", 220, 420);
+  text("-Scroll to switch ammo type", 220, 470);
+  text("-Press P to pause the game", 220, 520);
 
   textSize(25);
-  text("Press E to go back", 150, 205);
+  text("Press E to go back", 150, 215);
 }
 
 void gameOver() {
@@ -577,6 +577,7 @@ void creditsScreen() {
   text("-Battlefield Series (Primarly BF6)", 260, 400);
   text("YouTube - Complexity_628", 260, 510);
   text("Twitter - Complexity_ (Or @P0tat0pratguy)", 260, 560);
+  text("Instagram - ", 260, 610);
 
   textSize(25);
   text("Press E to go back", 150, 205);
@@ -595,8 +596,18 @@ void pause() {
       fill(255);
       textSize(60);
       text("Paused", 300, 400);
+
+      textSize(70);
+      text("Controls", 50, 500);
+
       textSize(25);
       text("Press 'P' to unpause", 355, 450);
+      text("-WASD or arrow keys for movement", 100, 540);
+      text("-1 to switch to bullets", 100, 580);
+      text("-2 to switch to rockets", 100, 620);
+      text("-Left Click to shoot", 100, 660);
+      text("-Scroll to switch ammo type", 100, 700);
+      text("-Press P to pause the game", 100, 740);
 
       cursor();
     } else {
