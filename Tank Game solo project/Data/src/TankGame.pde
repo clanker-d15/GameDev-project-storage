@@ -52,10 +52,10 @@ void setup() {
   defaultBullet = loadImage("DefaultBulletIcon.png");
   armorBullet = loadImage("ArmorPiercingIcon.png");
   defaultRocket = loadImage(""); // Remake Rocket model
-  guidedRocket = loadImage("");
-  defaultArmor = loadImage("");
-  reactiveArmor = loadImage("");
-  heavyArmor = loadImage("");
+  //guidedRocket = loadImage("");
+  //defaultArmor = loadImage("");
+  //reactiveArmor = loadImage("");
+  //heavyArmor = loadImage("");
 
   //shoot1 = new SoundFile(this, "");
   //shoot2 = new SoundFile(this, "");
