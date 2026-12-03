@@ -123,8 +123,6 @@ void draw() {
         image(reloadMouse, mouseX, mouseY);
       }
     }
-
-    //Put the Remade cursor logic all here
   }
 
   for (int i = bullets.size() - 1; i >= 0; i--) {
@@ -305,7 +303,6 @@ void keyReleased() {
   }
 }
 
-//Remake this
 void infoPanel() {
   textAlign(CENTER, CENTER);
   rectMode(CENTER);
@@ -331,7 +328,6 @@ void infoPanel() {
     }
   }
 }
-
 
 void startScreen() {
   background(0);
