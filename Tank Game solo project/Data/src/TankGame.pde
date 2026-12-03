@@ -102,8 +102,6 @@ void draw() {
       //image(city2, 0, 0);
     }
 
-    // add enemies and health packs
-
     player.update();
     player.display();
 
@@ -126,7 +124,6 @@ void draw() {
       }
     }
 
-    rectMode(CENTER);
     //Put the Remade cursor logic all here
   }
 
@@ -226,13 +223,6 @@ void mousePressed() {
 
         if (mouseX > 200 && mouseX < 277 && mouseY > 320 && mouseY < 350) {
           sound = !sound;
-        }
-
-        if (mouseX > 200 && mouseX < 280 && mouseY > 360 && mouseY < 390) {
-          detailLevel--;
-          if (detailLevel < 1) {
-            detailLevel = 3;
-          }
         }
       }
     }
@@ -368,6 +358,11 @@ void startScreen() {
   rect(735, 860, 75, 40, 5);
   rect(825, 860, 75, 40, 5);
 
+  //Map buttons
+  //image(plazaIcon, 0, 0);
+  //image(city1Icon, 0, 0);
+  //image(city2Icon, 0, 0);
+
   fill(255);
   textSize(100);
   text("Tank Game", 85, 105);
@@ -418,17 +413,17 @@ void startScreen() {
     text("Fast unguided rockets with high explosive power. \nCarry 2 rockets total.", 180, 830);
   }
   if (mouseX > 735 && mouseX < 810 && mouseY > 805 && mouseY < 830) {
-    text("Slower crosshair guided rockets with less explosive power. \nCarry more rockets than standard unguided but slower \nreload.", 180, 830);
+    text("Slower crosshair guided rockets with less explosive power. \nCarry more rockets than standard rockets but slower \nreload.", 180, 830);
   }
 
   if (mouseX > 645 && mouseX < 720 && mouseY > 860 && mouseY < 900) {
-    text("Standard issue armor plating with acceptable stopping \npower. Allows for decent speed while providing equally \ndecent protection.", 180, 830);
+    text("Standard issue armor plating with decent stopping power and \ndecent speed.", 180, 830);
   }
   if (mouseX > 735 && mouseX < 810 && mouseY > 860 && mouseY < 900) {
-    text("Thin armor plating with explosive padded plates to \nstop anything. Allows for high speed while sacrificing \nproctection. Plating wears out, stopping less and less \ndamage for every projectile taken.", 180, 830);
+    text("Advanced light weight armor plating that stops projectiles \nby creating a small explosion on impact. Plating \nwears out overtime.", 180, 830);
   }
   if (mouseX > 825 && mouseX < 900 && mouseY > 860 && mouseY < 900) {
-    text("Heavy armor plating with great stopping power. Sacrifices \nspeed for great overall protection. Has a longer time \nstopping and going.", 180, 830);
+    text("Offers greater health and more stopping power. \nSlower acceleration and turning.", 180, 830);
   }
 
   if (bulletType == 1) {
@@ -480,10 +475,6 @@ void startScreen() {
   //  image(heavyArmor, 745, 810);
   //}
   //noTint();
-
-  //image(plazaIcon, 200, 400);
-  //image(city1Icon, 400, 400);
-  //image(city2Icon, 600, 400);
 }
 
 void settingsScreen() {
@@ -492,7 +483,6 @@ void settingsScreen() {
   rect(200, 233, 280, 40, 5);
   rect(200, 285, 135, 40, 5);
   rect(200, 335, 105, 40, 5);
-  rect(200, 385, 110, 40, 5);
 
   fill(255);
   textSize(85);
@@ -505,7 +495,6 @@ void settingsScreen() {
   text("Legacy movement", 205, 263);
   text("Particles", 205, 315);
   text("Sound", 205, 365);
-  text("Details", 205, 415);
 
   textSize(30);
   if (legacyMovement == true) {
@@ -526,29 +515,17 @@ void settingsScreen() {
     text("Off", 320, 365);
   }
 
-  if (detailLevel == 3) {
-    text("High", 325, 415);
-  } else if (detailLevel == 2) {
-    text("Medium", 325, 415);
-  } else if (detailLevel == 1) {
-    text("Low", 325, 415);
-  }
-
   textSize(20);
   if (mouseX > 200 && mouseX < 480 && mouseY > 233 && mouseY < 273) {
     text("Legacy movement is a simpler version of movement.\nThis movement was used for the prototype of this game.\nApplies to enemy's movement too", 430, 720);
   }
 
   if (mouseX > 200 && mouseX < 385 && mouseY > 285 && mouseY < 325) {
-    text("Disabling particles will partially improve performance", 430, 720);
+    text("Enable or disable every in game particle effect", 430, 720);
   }
 
   if (mouseX > 200 && mouseX < 305 && mouseY > 335 && mouseY < 375) {
-    text("Disabling sounds will disable every single sound", 430, 720);
-  }
-
-  if (mouseX > 200 && mouseX < 310 && mouseY > 385 && mouseY < 425) {
-    text("How detailed you want the world to be. \nLower quality will partially improve performance", 430, 720);
+    text("Enable or disable every in game sound", 430, 720);
   }
 }
 
