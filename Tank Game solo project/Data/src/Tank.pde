@@ -125,11 +125,13 @@ class Tank {
         if (health > 1200) {
           health = 1200;
         }
-      } else if (armorType == 2) {
+      } 
+      if (armorType == 2) {
         if (health > 925) {
           health = 925;
         }
-      } else if (armorType == 3) {
+      }
+      if (armorType == 3) {
         if (health > 1750) {
           health = 1750;
         }
