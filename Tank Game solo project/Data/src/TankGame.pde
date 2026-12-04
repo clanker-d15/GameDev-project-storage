@@ -278,6 +278,30 @@ void keyPressed() {
     if (key == 'p' || key == 'P') {
       pause();
     }
+
+    if (key == 'r' || key == 'R') {
+      if (player.shootType == 1) {
+        if (bulletType == 1) {
+          if (player.ammo < 12 && player.ammo > 0) {
+            player.ammo == 0;
+          }
+        } else {
+          if (player.ammo < 8 && player.ammo > 0) {
+            player.ammo == 0;
+          }
+        }
+      } else {
+        if (rocketType == 1) {
+          if (player.rocketAmmo < 2 && player.rocketAmmo > 0) {
+            player.rocketAmmo == 0;
+          }
+        } else {
+          if (player.rocketAmmo < 3 && player.rocketAmmo > 0) {
+            player.rocketAmmo == 0;
+          }
+        }
+      }
+    }
   }
 }
 
