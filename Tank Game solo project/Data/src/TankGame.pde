@@ -414,27 +414,27 @@ void startScreen() {
 
   textSize(18);
   if (mouseX > 645 && mouseX < 720 && mouseY > 753 && mouseY < 778) {
-    text("Light all purpose explosive rounds. Carries more shots per \nload and shoots faster.", 180, 830);
+    text("Damage: 30 | Ammo: 12 | Explosive", 180, 830);
   }
   if (mouseX > 735 && mouseX < 810 && mouseY > 753 && mouseY < 778) {
-    text("Heavier rounds specifically for vehicle armor. Carries less \nshots and shoots slower.", 180, 830);
+    text("Damage: 70 | Ammo: 8 | Non-Explosive", 180, 830);
   }
 
   if (mouseX > 645 && mouseX < 720 && mouseY > 805 && mouseY < 830) {
-    text("Fast unguided rockets with high explosive power. \nCarry 2 rockets total.", 180, 830);
+    text("Damage: 250 | Ammo: 2 | Unguided", 180, 830);
   }
   if (mouseX > 735 && mouseX < 810 && mouseY > 805 && mouseY < 830) {
-    text("Slower crosshair guided rockets with less explosive power. \nCarry more rockets than standard rockets but slower \nreload.", 180, 830);
+    text("Damage: 200 | Ammo: 3 | Cursor Guided", 180, 830);
   }
 
   if (mouseX > 645 && mouseX < 720 && mouseY > 860 && mouseY < 900) {
-    text("Standard issue armor plating with decent stopping power and \ndecent speed.", 180, 830);
+    text("Health: 1200 | Speed: 3 | Standard Plating", 180, 830);
   }
   if (mouseX > 735 && mouseX < 810 && mouseY > 860 && mouseY < 900) {
-    text("Advanced light weight armor plating that stops projectiles \nby creating a small explosion on impact. Plating \nwears out overtime.", 180, 830);
+    text("Health: 925 | Speed: 4 | Wears out overtime after receiving damage", 180, 830);
   }
   if (mouseX > 825 && mouseX < 900 && mouseY > 860 && mouseY < 900) {
-    text("Offers greater health and more stopping power. \nSlower acceleration and turning.", 180, 830);
+    text("Health: 1750 | Speed: 2 | Slower overall", 180, 830);
   }
 
   if (bulletType == 1) {
@@ -528,7 +528,7 @@ void settingsScreen() {
 
   textSize(20);
   if (mouseX > 200 && mouseX < 480 && mouseY > 233 && mouseY < 273) {
-    text("Legacy movement is a simpler version of movement.\nThis movement was used for the prototype of this game.\nApplies to enemy's movement too", 430, 720);
+    text("Movement used in early prototype builds. Applies to enemies too", 430, 720);
   }
 
   if (mouseX > 200 && mouseX < 385 && mouseY > 285 && mouseY < 325) {
