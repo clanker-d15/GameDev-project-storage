@@ -562,6 +562,7 @@ void controlsScreen() {
   text("-Left Click to shoot", 220, 420);
   text("-Scroll to switch ammo type", 220, 470);
   text("-Press P to pause the game", 220, 520);
+  text("-Press R to reload", 220, 570);
 
   textSize(25);
   text("Press E to go back", 150, 215);
@@ -628,6 +629,7 @@ void pause() {
       text("-Left Click to shoot", 100, 660);
       text("-Scroll to switch ammo type", 100, 700);
       text("-Press P to pause the game", 100, 740);
+      text("-Press R to reload", 100, 780);
 
       cursor();
     } else {
