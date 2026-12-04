@@ -39,7 +39,7 @@ class Bullet {
   boolean isHit(Tank t) {
     float d = dist(x, y, t.x, t.y);
     if (d < 40) {
-      t.health -= bulletDamage;
+      t.health -= bulletDamage * t.armorProtection;
       return true;
     }
     return false;
@@ -48,7 +48,7 @@ class Bullet {
   boolean isHit(HeavyEnemy het) {
     float d = dist(x, y, het.x, het.y);
     if (d < 40) {
-      het.health -= bulletDamage;
+      het.health -= bulletDamage * het.armorProtection;
       return true;
     }
     return false;
