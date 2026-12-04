@@ -2,8 +2,8 @@ Tank player;
 HeavyEnemy H_enemy;
 Heal healthPack;
 
-import processing.video.*;
-Movie particleSample, legacyMovementSample;
+//import processing.video.*;
+//Movie particleSample, legacyMovementSample;
 
 import processing.sound.*;
 SoundFile shoot1, shoot2, shoot3, idle, move;
@@ -36,7 +36,6 @@ void setup() {
   player = new Tank();
   H_enemy = new HeavyEnemy(0, 0);
   healthPack = new Heal();
-  H_enemies.add(new HeavyEnemy(int(random(width)), -60));
 
   mouse = loadImage("crossHair.png");
   reloadMouse = loadImage("ReloadCrosshair.png");
@@ -568,7 +567,6 @@ void controlsScreen() {
 
 void gameOver() {
   if (player.health < 1) {
-    textAlign(CENTER, CENTER);
     fill(0, 190);
     rect(500, 500, 1200, 1200);
 
@@ -608,7 +606,6 @@ void pause() {
     if (pause == false) {
       pause = true;
       noLoop();
-      textAlign(CENTER, CENTER);
 
       fill(0, 190);
       rect(400, 400, 1200, 1200);
@@ -618,17 +615,17 @@ void pause() {
       text("Paused", 300, 400);
 
       textSize(70);
-      text("Controls", 50, 500);
+      text("Controls", 150, 570);
 
       textSize(25);
-      text("Press 'P' to unpause", 355, 450);
-      text("-WASD or arrow keys for movement", 100, 540);
-      text("-1 to switch to bullets", 100, 580);
-      text("-2 to switch to rockets", 100, 620);
-      text("-Left Click to shoot", 100, 660);
-      text("-Scroll to switch ammo type", 100, 700);
-      text("-Press P to pause the game", 100, 740);
-      text("-Press R to reload", 100, 780);
+      text("Press 'P' to unpause", 380, 450);
+      text("-WASD or arrow keys for movement", 210, 640);
+      text("-1 to switch to bullets", 160, 680);
+      text("-2 to switch to rockets", 160, 720);
+      text("-Left Click to shoot", 155, 760);
+      text("-Scroll to switch ammo type", 170, 800);
+      text("-Press P to pause the game", 170, 840);
+      text("-Press R to reload", 150, 880);
 
       cursor();
     } else {
