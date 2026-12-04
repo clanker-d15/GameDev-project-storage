@@ -12,7 +12,7 @@ class Heal {
 
   void update() {
     if (play == true) {
-      if (counter == 0) {
+      if (counter < 0) {
         image(healthImage, x, y);
       } else {
         counter--;
