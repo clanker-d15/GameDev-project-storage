@@ -12,8 +12,6 @@ PImage mouse, reloadMouse, defaultBullet, armorBullet, defaultRocket, guidedRock
 int tankOffScreen, ax, ay, detailLevel, menuScreen, bulletType, rocketType, armorType, map, rocketCount;
 boolean play, pause, legacyMovement, particles, sound;
 
-ArrayList<HeavyEnemy> H_enemies = new ArrayList<HeavyEnemy>();
-ArrayList<Heal> healPack = new ArrayList<Heal>();
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 ArrayList<Rocket> rockets = new ArrayList<Rocket>();
 ArrayList<Barrier> barriers = new ArrayList<Barrier>();
