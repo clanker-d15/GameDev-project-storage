@@ -50,19 +50,19 @@ class Tank {
     if (armorType == 1) {
       health = 1200;
       maxSpeed = 3;
-      armorProtection = 1;
+      armorProtection = 0.9;
       accel = 0.4;
       friction = 0.93;
     } else if (armorType == 2) {
       health = 925;
       maxSpeed = 4;
-      armorProtection = 0.65;
+      armorProtection = 0;
       accel = 0.5;
       friction = 0.91;
     } else if (armorType == 3) {
       health = 1750;
       maxSpeed = 2;
-      armorProtection = 1.55;
+      armorProtection = 0.5;
       accel = 0.35;
       friction = 0.96;
     }
