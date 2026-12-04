@@ -570,12 +570,13 @@ void gameOver() {
   if (player.health < 1) {
     textAlign(CENTER, CENTER);
     fill(0, 190);
-    rect(0, 0, 1200, 1200);
+    rect(500, 500, 1200, 1200);
 
     fill(255);
-    textSize(25);
-    text("Game Over! Your tank was destroyed.", 200, 400);
-    text("Rerun the game to restart", 255, 430);
+    textSize(40);
+    text("Game Over", 200, 400);
+    textSize(30);
+    text("Your tank was destroyed", 260, 440);
     noLoop();
   }
 }
