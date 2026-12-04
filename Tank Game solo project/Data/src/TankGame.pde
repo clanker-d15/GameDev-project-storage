@@ -9,7 +9,7 @@ import processing.sound.*;
 SoundFile shoot1, shoot2, shoot3, idle, move;
 
 PImage mouse, reloadMouse, defaultBullet, armorBullet, defaultRocket, guidedRocket, defaultArmor, reactiveArmor, heavyArmor, plazaIcon, plaza, city1Icon, city1, city2Icon, city2;
-int tankOffScreen, ax, ay, detailLevel, menuScreen, bulletType, rocketType, armorType, map, rocketCount;
+int tankOffScreen, detailLevel, menuScreen, bulletType, rocketType, armorType, map, rocketCount;
 boolean play, pause, legacyMovement, particles, sound;
 
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
@@ -29,9 +29,6 @@ void setup() {
   rocketType = 1;
   armorType = 1;
   map = 1;
-
-  ax = mouseX + 15;
-  ay = mouseY + 15;
 
   player = new Tank();
   H_enemy = new HeavyEnemy(0, 0);
