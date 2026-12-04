@@ -290,6 +290,9 @@ void keyPressed() {
         }
       }
     }
+    if (key == '1' && player.health == 0) {
+      play = false;
+    }
   }
 }
 
