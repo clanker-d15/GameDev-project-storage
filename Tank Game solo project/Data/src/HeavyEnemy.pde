@@ -22,7 +22,6 @@ class HeavyEnemy {
     ammo = 12;
     BulletReloadTime = 190;
     shootDelay = 60;
-    armorProtection = 0.8;
 
     base = loadImage("HeavyEnemyBase.png");
     turret = loadImage("HeavyEnemyTurret.png");
