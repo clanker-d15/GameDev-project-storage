@@ -249,21 +249,15 @@ void keyPressed() {
   }
 
   if (play == true) {
-    if (key == 'w' || key == 'W') player.movingForward = true;
-    if (key == 's' || key == 'S') player.movingBackward = true;
-    if (keyCode == 38) player.movingForward = true;
-    if (keyCode == 40) player.movingBackward = true;
+    if (key == 'w' || key == 'W' || keyCode == 38) player.movingForward = true;
+    if (key == 's' || key == 'S' || keyCode == 40) player.movingBackward = true;
 
     if (legacyMovement == true) {
-      if (key == 'a' || key == 'A') player.movingLeft = true;
-      if (key == 'd' || key == 'D') player.movingRight = true;
-      if (keyCode == 37) player.movingLeft = true;
-      if (keyCode == 39) player.movingRight = true;
+      if (key == 'a' || key == 'A' || keyCode == 37) player.movingLeft = true;
+      if (key == 'd' || key == 'D' || keyCode == 39) player.movingRight = true;
     } else {
-      if (key == 'a' || key == 'A') player.turningLeft = true;
-      if (key == 'd' || key == 'D') player.turningRight = true;
-      if (keyCode == 37) player.turningLeft = true;
-      if (keyCode == 39) player.turningRight = true;
+      if (key == 'a' || key == 'A' || keyCode == 37) player.turningLeft = true;
+      if (key == 'd' || key == 'D' || keyCode == 39) player.turningRight = true;
     }
 
     if (keyCode == 49) player.shootType = 1;
