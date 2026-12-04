@@ -3,7 +3,7 @@ HeavyEnemy H_enemy;
 Heal healthPack;
 
 import processing.video.*;
-Movie particleSample, legacyMovementSample, detailsSample, normalBulletSample, armorBulletSample, normalRocketSample, guidedRocketSample, DefaultArmorSample, explosiveArmorSample, heavyArmorSample;
+Movie particleSample, legacyMovementSample;
 
 import processing.sound.*;
 SoundFile shoot1, shoot2, shoot3, idle, move;
