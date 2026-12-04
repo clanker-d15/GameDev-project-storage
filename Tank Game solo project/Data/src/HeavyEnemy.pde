@@ -1,6 +1,6 @@
 class HeavyEnemy {
   int x, y, health, damage, speed, shootDelay, BulletReloadTime, ammo, regenTime;
-  float angle, turretAngle, spotDistance, stopDistance, armorProtection;
+  float angle, turretAngle, spotDistance, stopDistance;
   PImage base, turret;
 
   boolean movingForward = false;
@@ -12,7 +12,7 @@ class HeavyEnemy {
   HeavyEnemy(int x, int y) {
     x = width/6;
     y = 100;
-    health = 1000;
+    health = 1300;
     damage = 30;
     spotDistance = 550;
     stopDistance = 75;
