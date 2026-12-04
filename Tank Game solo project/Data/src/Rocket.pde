@@ -13,7 +13,7 @@ class Rocket {
       rocketDamage = 250;
       speed = 21;
     } else if (rocketType == 2) {
-      rocketDamage = 225;
+      rocketDamage = 200;
       speed = 18;
     }
 
