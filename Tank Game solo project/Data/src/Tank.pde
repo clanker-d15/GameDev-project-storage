@@ -13,9 +13,10 @@ class Tank {
   boolean turningLeft = false;
   boolean turningRight = false;
 
-  // Fix the rocket so it comes out of the tank turret's rocket launcher.
+  // Fix the rocket so it comes out of the tank turret's rocket launcher
   // Remake the crosshair and ingame UI
-  // Make the armor and laser guided rockets work
+  // Make the laser guided rockets work
+  // Make the enemy work
 
   Tank() {
     x = width/2;
