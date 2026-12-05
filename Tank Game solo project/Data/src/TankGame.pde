@@ -321,26 +321,51 @@ void keyReleased() {
 void infoPanel() {
   textAlign(CENTER, CENTER);
   rectMode(CENTER);
-  stroke(10);
+  imageMode(CENTER);
+  stroke(127);
   strokeWeight(2);
-  fill(100, 100);
-  rect(75, 892, 137, 52, 10);
+  fill(100, 115);
+  rect(90, 870, 165, 60, 1);
 
   fill(255);
   textSize(25);
-  text("Health: " + player.health, 75, 880);
+  text("Health: " + player.health, 75, 860);
   if (player.shootType == 1) {
     if (player.ammo > 0) {
-      text("Ammo: " + player.ammo, 65, 900);
+      text("Ammo: " + player.ammo, 65, 880);
     } else {
-      text("Reloading...", 72, 900);
+      text("Reloading...", 72, 880);
     }
+    pushMatrix();
+    if (player.ammo < 1) {
+      tint(150);
+    } else {
+      noTint();
+    }
+    translate(160, 870);
+    rotate(radians(90));
+    if (bulletType == 1) {
+      image(defaultBullet, 0, 0);
+    } else {
+      image(armorBullet, 0, 0);
+    }
+    popMatrix();
   } else {
     if (player.rocketAmmo > 0) {
-      text("Rockets: " + player.rocketAmmo, 65, 900);
+      text("Rockets: " + player.rocketAmmo, 65, 880);
     } else {
-      text("Reloading...", 72, 900);
+      text("Reloading...", 72, 880);
     }
+    //pushMatrix();
+    //if (player.rocketAmmo < 1) {
+    //  tint(150);
+    //} else {
+    //  noTint();
+    //}
+    //translate(160, 870);
+    //rotate(radians(90));
+    //image(defaultRocket, 0, 0);
+    //popMatrix();
   }
 }
 
