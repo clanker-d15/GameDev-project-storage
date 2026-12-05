@@ -2,16 +2,18 @@ Tank player;
 HeavyEnemy H_enemy;
 Heal healthPack;
 
-//import processing.video.*;
-//Movie particleSample, legacyMovementSample;
+import processing.video.*;
+Movie particleSample, legacyMovementSample, detailsSample, normalBulletSample, armorBulletSample, normalRocketSample, guidedRocketSample, DefaultArmorSample, explosiveArmorSample, heavyArmorSample;
 
 import processing.sound.*;
 SoundFile shoot1, shoot2, shoot3, idle, move;
 
-PImage mouse, reloadMouse, defaultBullet, armorBullet, defaultRocket, guidedRocket, defaultArmor, reactiveArmor, heavyArmor, plazaIcon, plaza, city1Icon, city1, city2Icon, city2;
-int tankOffScreen, detailLevel, menuScreen, bulletType, rocketType, armorType, map, rocketCount;
+PImage mouse, reloadMouse, defaultBullet, armorBullet, defaultRocket, guidedRocket, defaultArmor, explosiveArmor, heavyArmor, plazaIcon, plaza, city1Icon, city1, city2Icon, city2;
+int tankOffScreen, menuScreen, bulletType, rocketType, armorType, map, rocketCount;
 boolean play, pause, legacyMovement, particles, sound;
 
+ArrayList<HeavyEnemy> H_enemies = new ArrayList<HeavyEnemy>();
+ArrayList<Heal> healPack = new ArrayList<Heal>();
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 ArrayList<Rocket> rockets = new ArrayList<Rocket>();
 ArrayList<Barrier> barriers = new ArrayList<Barrier>();
@@ -23,7 +25,6 @@ void setup() {
   legacyMovement = false;
   particles = true;
   sound = true;
-  detailLevel = 3;
   menuScreen = 1;
   bulletType = 1;
   rocketType = 1;
@@ -33,6 +34,7 @@ void setup() {
   player = new Tank();
   H_enemy = new HeavyEnemy(0, 0);
   healthPack = new Heal();
+  H_enemies.add(new HeavyEnemy(int(random(width)), -60));
 
   mouse = loadImage("crossHair.png");
   reloadMouse = loadImage("ReloadCrosshair.png");
@@ -46,10 +48,10 @@ void setup() {
   defaultBullet = loadImage("DefaultBulletIcon.png");
   armorBullet = loadImage("ArmorPiercingIcon.png");
   defaultRocket = loadImage(""); // Remake Rocket model
-  //guidedRocket = loadImage("");
-  //defaultArmor = loadImage("");
-  //reactiveArmor = loadImage("");
-  //heavyArmor = loadImage("");
+  guidedRocket = loadImage("");
+  defaultArmor = loadImage("");
+  explosiveArmor = loadImage("");
+  heavyArmor = loadImage("");
 
   //shoot1 = new SoundFile(this, "");
   //shoot2 = new SoundFile(this, "");
@@ -85,6 +87,7 @@ void draw() {
   }
 
   if (play == true) {
+    noTint();
     noCursor();
     background(255);
 
@@ -95,6 +98,8 @@ void draw() {
     } else if (map == 3) {
       //image(city2, 0, 0);
     }
+
+    // add enemies and health packs
 
     player.update();
     player.display();
@@ -117,6 +122,9 @@ void draw() {
         image(reloadMouse, mouseX, mouseY);
       }
     }
+
+    rectMode(CENTER);
+    //Put the Remade cursor logic all here
   }
 
   for (int i = bullets.size() - 1; i >= 0; i--) {
@@ -369,6 +377,7 @@ void infoPanel() {
   }
 }
 
+
 void startScreen() {
   background(0);
   menuScreen = 1;
@@ -382,16 +391,51 @@ void startScreen() {
   rect(20, 863, 125, 40, 5);
 
   //Bullet buttons
+  if (bulletType != 1) {
+     fill(65);
+  } else {
+    fill(100);
+  }
   rect(645, 753, 75, 25, 5);
+  if (bulletType != 2) {
+     fill(65);
+  } else {
+    fill(100);
+  }
   rect(735, 753, 75, 25, 5);
 
   //Rocket buttons
+  if (rocketType != 1) {
+     fill(65);
+  } else {
+    fill(100);
+  }
   rect(645, 805, 75, 25, 5);
+  if (rocketType != 2) {
+     fill(65);
+  } else {
+    fill(100);
+  }
   rect(735, 805, 75, 25, 5);
 
   //Armor buttons
+   if (armorType != 1) {
+     fill(65);
+  } else {
+    fill(100);
+  }
   rect(645, 860, 75, 40, 5);
+   if (armorType != 2) {
+     fill(65);
+  } else {
+    fill(100);
+  }
   rect(735, 860, 75, 40, 5);
+   if (armorType != 3) {
+     fill(65);
+  } else {
+    fill(100);
+  }
   rect(825, 860, 75, 40, 5);
 
   //Map buttons
@@ -437,38 +481,38 @@ void startScreen() {
     text("Heavy Armor", 775, 855);
   }
 
-  textSize(18);
+  textSize(20);
   if (mouseX > 645 && mouseX < 720 && mouseY > 753 && mouseY < 778) {
-    text("Damage: 30 | Ammo: 12 | Explosive", 180, 830);
+    text("Damage: 30 \nAmmo: 12 \nExplosive", 180, 830);
   }
   if (mouseX > 735 && mouseX < 810 && mouseY > 753 && mouseY < 778) {
-    text("Damage: 70 | Ammo: 8 | Non-Explosive", 180, 830);
+    text("Damage: 70 \nAmmo: 8 \nNon-Explosive", 180, 830);
   }
 
   if (mouseX > 645 && mouseX < 720 && mouseY > 805 && mouseY < 830) {
-    text("Damage: 250 | Ammo: 2 | Unguided", 180, 830);
+    text("Damage: 250 \nAmmo: 2 \nUnguided", 180, 830);
   }
   if (mouseX > 735 && mouseX < 810 && mouseY > 805 && mouseY < 830) {
-    text("Damage: 200 | Ammo: 3 | Cursor Guided", 180, 830);
+    text("Damage: 200 \nAmmo: 3 \nCursor Guided", 180, 830);
   }
 
   if (mouseX > 645 && mouseX < 720 && mouseY > 860 && mouseY < 900) {
-    text("Health: 1200 | Speed: 3 | Standard Plating", 180, 830);
+    text("Health: 1200 \nSpeed: 3 \nStandard Plating", 180, 830);
   }
   if (mouseX > 735 && mouseX < 810 && mouseY > 860 && mouseY < 900) {
-    text("Health: 925 | Speed: 4 | Wears out overtime after receiving damage", 180, 830);
+    text("Health: 925 \nSpeed: 4 \nWears out overtime", 180, 830);
   }
   if (mouseX > 825 && mouseX < 900 && mouseY > 860 && mouseY < 900) {
-    text("Health: 1750 | Speed: 2 | Slower overall", 180, 830);
+    text("Health: 1750 \nSpeed: 2 \nSlower overall", 180, 830);
   }
 
   if (bulletType == 1) {
     noTint();
     image(defaultBullet, 655, 757);
-    tint(255, 140);
+    tint(255, 120);
     image(armorBullet, 745, 759);
   } else {
-    tint(255, 140);
+    tint(255, 120);
     image(defaultBullet, 655, 757);
     noTint();
     image(armorBullet, 745, 759);
@@ -488,29 +532,13 @@ void startScreen() {
   //}
   //noTint();
 
-  //if (armorType == 1) {
-  //  noTint();
-  //  image(defaultArmor, 655, 810);
-  //  tint(255, 127);
-  //  image(reactiveArmor, 745, 810);
-  //  tint(255, 127);
-  //  image(heavyArmor, 745, 810);
-  //} else if (armorType == 2) {
-  //  tint(255, 127);
-  //  image(defaultArmor, 655, 810);
-  //  noTint();
-  //  image(reactiveArmor, 745, 810);
-  //  tint(255, 127);
-  //  image(heavyArmor, 745, 810);
-  //} else if (armorType == 3) {
-  //  tint(255, 127);
-  //  image(defaultArmor, 655, 810);
-  //  tint(255, 127);
-  //  image(reactiveArmor, 745, 810);
-  //  noTint();
-  //  image(heavyArmor, 745, 810);
-  //}
-  //noTint();
+  //image(defaultArmor, 0, 0);
+  //image(explosiveArmor, 0, 0);
+  //image(heavyArmor, 0, 0);
+
+  //image(plazaIcon, 200, 400);
+  //image(city1Icon, 400, 400);
+  //image(city2Icon, 600, 400);
 }
 
 void settingsScreen() {
