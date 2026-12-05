@@ -122,9 +122,6 @@ void draw() {
         image(reloadMouse, mouseX, mouseY);
       }
     }
-
-    rectMode(CENTER);
-    //Put the Remade cursor logic all here
   }
 
   for (int i = bullets.size() - 1; i >= 0; i--) {
