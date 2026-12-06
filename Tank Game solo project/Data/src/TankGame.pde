@@ -47,7 +47,7 @@ void setup() {
 
   defaultBullet = loadImage("DefaultBulletIcon.png");
   armorBullet = loadImage("ArmorPiercingIcon.png");
-  defaultRocket = loadImage(""); // Remake Rocket model
+  defaultRocket = loadImage("DefaultRocketIcon.png");
   guidedRocket = loadImage("");
   defaultArmor = loadImage("");
   explosiveArmor = loadImage("");
@@ -361,16 +361,16 @@ void infoPanel() {
     } else {
       text("Reloading...", 72, 880);
     }
-    //pushMatrix();
-    //if (player.rocketAmmo < 1) {
-    //  tint(150);
-    //} else {
-    //  noTint();
-    //}
-    //translate(160, 870);
-    //rotate(radians(90));
-    //image(defaultRocket, 0, 0);
-    //popMatrix();
+    pushMatrix();
+    if (player.rocketAmmo < 1) {
+      tint(150);
+    } else {
+      noTint();
+    }
+    translate(160, 870);
+    rotate(radians(90));
+    image(defaultRocket, 0, 0);
+    popMatrix();
   }
 }
 
@@ -516,18 +516,18 @@ void startScreen() {
   }
   noTint();
 
-  //if (rocketType == 1) {
-  //  noTint();
-  //  image(defaultRocket, 655, 810);
-  //  tint(255, 127);
-  //  image(guidedRocket, 745, 810);
-  //} else {
-  //  tint(255, 127);
-  //  image(defaultRocket, 655, 810);
-  //  noTint();
-  //  image(guidedRocket, 745, 810);
-  //}
-  //noTint();
+  if (rocketType == 1) {
+    noTint();
+    image(defaultRocket, 662, 810);
+    //tint(255, 127);
+    //image(guidedRocket, 745, 810);
+  } else {
+    tint(255, 127);
+    image(defaultRocket, 662, 810);
+    //noTint();
+    //image(guidedRocket, 745, 810);
+  }
+  noTint();
 
   //image(defaultArmor, 0, 0);
   //image(explosiveArmor, 0, 0);
@@ -578,7 +578,7 @@ void settingsScreen() {
 
   textSize(20);
   if (mouseX > 200 && mouseX < 480 && mouseY > 233 && mouseY < 273) {
-    text("Movement used in early prototype builds. Applies to enemies too", 430, 720);
+    text("Movement used in early prototype builds. \nApplies to enemies too", 430, 720);
   }
 
   if (mouseX > 200 && mouseX < 385 && mouseY > 285 && mouseY < 325) {
