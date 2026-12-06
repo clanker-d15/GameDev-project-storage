@@ -16,8 +16,7 @@ class Rocket {
       rocketDamage = 200;
       speed = 18;
     }
-
-    rocket = loadImage("Rocket.png");
+    rocket = loadImage("DefaultRocket.png");
   }
 
   void update() {
@@ -31,7 +30,8 @@ class Rocket {
     imageMode(CENTER);
     pushMatrix();
     translate(x, y);
-    rotate(angle + PI);
+    rotate(angle - HALF_PI);
+    rocket.resize(30,10);
     image(rocket, 0, 0);
     popMatrix();
   }
