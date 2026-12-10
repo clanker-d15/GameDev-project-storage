@@ -137,13 +137,13 @@ class Tank {
         }
       }
 
-      if (movingForward || movingBackward || movingLeft || movingRight == true) {
+      if (movingForward || movingBackward || movingLeft || movingRight) {
         // move.play();
       } else {
         // idle.play();
       }
 
-      if (legacyMovement == true) {
+      if (legacyMovement) {
         if (movingForward) {
           y -= maxSpeed;
           angle = -HALF_PI;
@@ -161,31 +161,31 @@ class Tank {
           angle = 0;
         }
 
-        if (movingForward == true && movingRight == true) {
+        if (movingForward && movingRight) {
           angle = -HALF_PI/2;
           maxSpeed /= 2;
         }
-        if (movingForward == true && movingLeft == true) {
+        if (movingForward && movingLeft) {
           angle = -10200;
           maxSpeed /= 2;
         }
-        if (movingBackward == true && movingRight == true) {
+        if (movingBackward && movingRight) {
           angle = HALF_PI/2;
           maxSpeed /= 2;
         }
-        if (movingBackward == true && movingLeft == true) {
+        if (movingBackward && movingLeft) {
           angle = 10200;
           maxSpeed /= 2;
         }
 
-        if (movingForward == true && movingRight == true && movingLeft == true) {
+        if (movingForward && movingRight && movingLeft) {
           angle = -HALF_PI;
         }
-        if (movingBackward == true && movingRight == true && movingLeft == true) {
+        if (movingBackward && movingRight && movingLeft) {
           angle = HALF_PI;
         }
 
-        if (movingBackward == true && movingLeft == true && movingForward == true && movingRight == true) {
+        if (movingBackward && movingLeft && movingForward && movingRight) {
           maxSpeed = 0;
         } else {
           maxSpeed = 3;
