@@ -3,7 +3,7 @@ HeavyEnemy H_enemy;
 Heal healthPack;
 
 import processing.video.*;
-Movie particleSample, legacyMovementSample, detailsSample, normalBulletSample, armorBulletSample, normalRocketSample, guidedRocketSample, DefaultArmorSample, explosiveArmorSample, heavyArmorSample;
+Movie particleSample, legacyMovementSample, normalBulletSample, armorBulletSample, normalRocketSample, guidedRocketSample, DefaultArmorSample, explosiveArmorSample, heavyArmorSample;
 
 import processing.sound.*;
 SoundFile shoot1, shoot2, shoot3, idle, move;
@@ -106,7 +106,7 @@ void draw() {
 
     infoPanel();
 
-    if (player.health<1) {
+    if (player.health < 1) {
       gameOver();
     }
     if (player.shootType == 1) {
@@ -149,8 +149,8 @@ void draw() {
 
 void mousePressed() {
   if (mouseButton == LEFT) {
-    if (play == true) {
-      if (pause == false) {
+    if (play) {
+      if (!pause) {
         if (player.shootType == 1) {
           if (player.ammo > 0) {
             bullets.add(new Bullet(player.x, player.y));
@@ -227,7 +227,7 @@ void mousePressed() {
 }
 
 void mouseWheel (MouseEvent event) {
-  if (play == true) {
+  if (play) {
     float e = event.getCount();
 
     if (e > 0) {
@@ -245,7 +245,7 @@ void mouseWheel (MouseEvent event) {
 }
 
 void keyPressed() {
-  if (play == false) {
+  if (!play) {
     if (menuScreen == 1) {
       if (key == ENTER) play = true;
     } else if (menuScreen != 1) {
@@ -253,16 +253,16 @@ void keyPressed() {
     }
   }
 
-  if (play == true) {
-    if (key == 'w' || key == 'W' || keyCode == 38) player.movingForward = true;
-    if (key == 's' || key == 'S' || keyCode == 40) player.movingBackward = true;
+  if (play) {
+    if (key == 'w' || key == 'W' || keyCode == 38) player.movingForward;
+    if (key == 's' || key == 'S' || keyCode == 40) player.movingBackward;
 
-    if (legacyMovement == true) {
-      if (key == 'a' || key == 'A' || keyCode == 37) player.movingLeft = true;
-      if (key == 'd' || key == 'D' || keyCode == 39) player.movingRight = true;
+    if (legacyMovement) {
+      if (key == 'a' || key == 'A' || keyCode == 37) player.movingLeft;
+      if (key == 'd' || key == 'D' || keyCode == 39) player.movingRight;
     } else {
-      if (key == 'a' || key == 'A' || keyCode == 37) player.turningLeft = true;
-      if (key == 'd' || key == 'D' || keyCode == 39) player.turningRight = true;
+      if (key == 'a' || key == 'A' || keyCode == 37) player.turningLeft;
+      if (key == 'd' || key == 'D' || keyCode == 39) player.turningRight;
     }
 
     if (keyCode == 49) player.shootType = 1;
@@ -303,22 +303,22 @@ void keyPressed() {
 
 
 void keyReleased() {
-  if (play == true) {
-    if (key == 'w' || key == 'W') player.movingForward = false;
-    if (key == 's' || key == 'S') player.movingBackward = false;
-    if (keyCode == 38) player.movingForward = false;
-    if (keyCode == 40) player.movingBackward = false;
+  if (play) {
+    if (key == 'w' || key == 'W') !player.movingForward;
+    if (key == 's' || key == 'S') !player.movingBackward;
+    if (keyCode == 38) !player.movingForward;
+    if (keyCode == 40) !player.movingBackward;
 
-    if (legacyMovement == true) {
-      if (key == 'a' || key == 'A') player.movingLeft = false;
-      if (key == 'd' || key == 'D') player.movingRight = false;
-      if (keyCode == 37) player.movingLeft = false;
-      if (keyCode == 39) player.movingRight = false;
+    if (legacyMovement) {
+      if (key == 'a' || key == 'A') !player.movingLeft;
+      if (key == 'd' || key == 'D') !player.movingRight;
+      if (keyCode == 37) !player.movingLeft;
+      if (keyCode == 39) !player.movingRight;
     } else {
-      if (key == 'a' || key == 'A') player.turningLeft = false;
-      if (key == 'd' || key == 'D') player.turningRight = false;
-      if (keyCode == 37) player.turningLeft = false;
-      if (keyCode == 39) player.turningRight = false;
+      if (key == 'a' || key == 'A') !player.turningLeft;
+      if (key == 'd' || key == 'D') !player.turningRight;
+      if (keyCode == 37) !player.turningLeft;
+      if (keyCode == 39) !player.turningRight;
     }
   }
 }
@@ -647,7 +647,7 @@ void creditsScreen() {
 
 void pause() {
   if (play == true && player.health > 0) {
-    if (pause == false) {
+    if (!pause) {
       pause = true;
       noLoop();
 
