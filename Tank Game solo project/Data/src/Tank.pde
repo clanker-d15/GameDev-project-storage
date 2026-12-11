@@ -1,6 +1,6 @@
 class Tank {
-  int health, speed, maxSpeed, healDelay, ammo, BulletReloadTime, RocketReloadTime, rocketAmmo, shootType, shootDelay;
-  float x, y, vx, vy, angle, turretAngle, rotationSpeed, armorProtection, accel, friction;
+  int health, speed = 0, maxSpeed, ammo, BulletReloadTime, RocketReloadTime, rocketAmmo, shootType = 1, shootDelay;
+  float x = width/2, y = 850, vx = 0, vy = 0, angle = -HALF_PI, turretAngle = HALF_PI, rotationSpeed = 0.03, armorProtection, accel, friction;
   PImage base, turret;
   boolean movingForward = false, movingBackward = false, movingLeft = false, movingRight = false, turningLeft = false, turningRight = false;
 
@@ -10,17 +10,6 @@ class Tank {
   // Iron out any bugs
 
   Tank() {
-    x = width/2;
-    y = 850;
-    vx = 0;
-    vy = 0;
-    rotationSpeed = 0.03;
-    angle = -HALF_PI;
-    healDelay = 450;
-    turretAngle = HALF_PI;
-    shootType = 1;
-    speed = 0;
-
     if (bulletType == 1) {
       ammo = 12;
       shootDelay = 20;
@@ -30,7 +19,6 @@ class Tank {
       shootDelay = 40;
       BulletReloadTime = 275;
     }
-
     if (rocketType == 1) {
       rocketAmmo = 2;
       RocketReloadTime = 475;
@@ -38,7 +26,6 @@ class Tank {
       rocketAmmo = 3;
       RocketReloadTime = 525;
     }
-
     if (armorType == 1) {
       health = 1200;
       maxSpeed = 3;
@@ -82,7 +69,6 @@ class Tank {
     if (health < 0) {
       health = 0;
     }
-
     if (armorType == 1) {
       if (health < 1200) {
         healDelay = 450;
@@ -99,11 +85,9 @@ class Tank {
         healDelay--;
       }
     }
-
     if (healDelay < 1) {
       healDelay = 0;
     }
-
     if (health > 0) {
       if (armorType == 1) {
         if (health > 1200) {
@@ -126,7 +110,6 @@ class Tank {
       } else {
         // idle.play();
       }
-
       if (legacyMovement) {
         if (movingForward) {
           y -= maxSpeed;
@@ -144,7 +127,6 @@ class Tank {
           x += maxSpeed;
           angle = 0;
         }
-
         if (movingForward && movingRight) {
           angle = -HALF_PI/2;
           maxSpeed /= 2;
@@ -161,14 +143,12 @@ class Tank {
           angle = 10200;
           maxSpeed /= 2;
         }
-
         if (movingForward && movingRight && movingLeft) {
           angle = -HALF_PI;
         }
         if (movingBackward && movingRight && movingLeft) {
           angle = HALF_PI;
         }
-
         if (movingBackward && movingLeft && movingForward && movingRight) {
           maxSpeed = 0;
         } else {
@@ -185,25 +165,20 @@ class Tank {
         }
         if (turningLeft) angle -= rotationSpeed;
         if (turningRight) angle += rotationSpeed;
-
         float currentSpeed = sqrt(vx * vx + vy * vy);
         if (currentSpeed > maxSpeed) {
           vx = (vx / currentSpeed) * maxSpeed;
           vy = (vy / currentSpeed) * maxSpeed;
         }
-
         x += vx;
         y += vy;
         vx *= friction;
         vy *= friction;
-
         if (x < 0 || x > width) vx = 0;
         if (y < 0 || y > height) vy = 0;
       }
-
       float targetAngle = atan2(mouseY - y, mouseX - x) - HALF_PI;
       float diff = targetAngle - turretAngle;
-
       while (diff < -PI) diff += TWO_PI;
       while (diff > PI) diff -= TWO_PI;
       turretAngle += diff * 0.25;
@@ -214,11 +189,9 @@ class Tank {
       if (ammo == 0) {
         BulletReloadTime--;
       }
-
       if (rocketAmmo == 0) {
         RocketReloadTime--;
       }
-
       if (BulletReloadTime < 0) {
         if (bulletType == 1) {
           BulletReloadTime = 200;
@@ -228,7 +201,6 @@ class Tank {
           ammo = 8;
         }
       }
-
       if (RocketReloadTime < 0) {
         if (rocketType == 1) {
           RocketReloadTime = 475;
