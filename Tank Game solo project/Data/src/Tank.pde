@@ -5,7 +5,6 @@ class Tank {
   boolean movingForward = false, movingBackward = false, movingLeft = false, movingRight = false, turningLeft = false, turningRight = false;
 
   // Fix the rocket so it comes out of the tank turret's rocket launcher
-  // Make the laser guided rockets work
   // Make the enemy work
 
   Tank() {
