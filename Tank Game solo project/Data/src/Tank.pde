@@ -6,6 +6,8 @@ class Tank {
 
   // Fix the rocket so it comes out of the tank turret's rocket launcher
   // Make the enemy work
+  // Make the maps and make them work
+  // Iron out any bugs
 
   Tank() {
     x = width/2;
