@@ -1,6 +1,6 @@
 class Rocket {
   int rocketCount;
-  float x, y, w, h, speed, angle, rocketDamage;
+  float x, y, w, h, speed, angle, rocketDamage, turnSpeed;
   PImage rocket;
 
   Rocket(float x, float y) {
@@ -9,6 +9,7 @@ class Rocket {
     w = 7;
     h = 20;
     angle = player.turretAngle;
+    turnSpeed = 0.1;
     if (rocketType == 1) {
       rocketDamage = 250;
       speed = 21;
@@ -17,11 +18,25 @@ class Rocket {
       speed = 18;
     }
     rocket = loadImage("DefaultRocket.png");
+    rocket.resize(30,10);
   }
 
   void update() {
-    x += cos(angle + HALF_PI) * speed;
-    y += sin(angle + HALF_PI) * speed;
+    if (player.rocketType == 1) {
+      x += cos(angle + HALF_PI) * speed;
+      y += sin(angle + HALF_PI) * speed;
+    }
+    if (player.rocketType == 2) {
+      float targetAngle = atan2(mouseY - y, mouseX - x) - HALF_PI;
+      float diff = targetAngle - angle;
+
+      while (diff > PI)  diff -= TWO_PI;
+      while (diff < -PI) diff += TWO_PI;
+      angle += constrain(diff, -turnSpeed, turnSpeed);
+      
+      x += cos(angle + HALF_PI) * speed;
+      y += sin(angle + HALF_PI) * speed;
+    }
   }
 
   void display() {
@@ -31,7 +46,6 @@ class Rocket {
     pushMatrix();
     translate(x, y);
     rotate(angle - HALF_PI);
-    rocket.resize(30,10);
     image(rocket, 0, 0);
     popMatrix();
   }
