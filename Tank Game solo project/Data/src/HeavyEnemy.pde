@@ -8,7 +8,6 @@ class HeavyEnemy {
   boolean movingLeft = false;
   boolean movingRight = false;
 
-  // Contructor
   HeavyEnemy(int x, int y) {
     x = width/6;
     y = 100;
@@ -27,7 +26,6 @@ class HeavyEnemy {
     turret = loadImage("HeavyEnemyTurret.png");
   }
 
-  // Member Methods
   void display() {
     if (health > 0) {
       imageMode(CENTER);
@@ -95,7 +93,6 @@ class HeavyEnemy {
       speed /= 2;
     }
 
-    // Movement debuggers
     if (movingForward && movingRight && movingLeft) {
       angle = -HALF_PI;
     }
