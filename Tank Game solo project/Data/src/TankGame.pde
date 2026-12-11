@@ -2,15 +2,14 @@ Tank player;
 HeavyEnemy H_enemy;
 Heal healthPack;
 
-import processing.video.*;
-Movie particleSample, legacyMovementSample, normalBulletSample, armorBulletSample, normalRocketSample, guidedRocketSample, DefaultArmorSample, explosiveArmorSample, heavyArmorSample;
-
 import processing.sound.*;
-SoundFile shoot1, shoot2, shoot3, idle, move;
+import processing.video.*;
 
+Movie particleSample, legacyMovementSample, normalBulletSample, armorBulletSample, normalRocketSample, guidedRocketSample, DefaultArmorSample, explosiveArmorSample, heavyArmorSample;
+SoundFile shoot1, shoot2, shoot3, idle, move;
 PImage mouse, reloadMouse, defaultBullet, armorBullet, defaultRocket, guidedRocket, defaultArmor, explosiveArmor, heavyArmor, plazaIcon, plaza, city1Icon, city1, city2Icon, city2;
-int tankOffScreen, menuScreen, bulletType, rocketType, armorType, map, rocketCount;
-boolean play, pause, legacyMovement, particles, sound;
+int tankOffScreen, menuScreen = 1, bulletType = 1, rocketType = 1, armorType = 1, map = 1, rocketCount;
+boolean play = false, pause = false, legacyMovement = false, particles = true, sound = true;
 
 ArrayList<HeavyEnemy> H_enemies = new ArrayList<HeavyEnemy>();
 ArrayList<Heal> healPack = new ArrayList<Heal>();
@@ -20,17 +19,6 @@ ArrayList<Barrier> barriers = new ArrayList<Barrier>();
 
 void setup() {
   size(925, 925);
-  play = false;
-  pause = false;
-  legacyMovement = false;
-  particles = true;
-  sound = true;
-  menuScreen = 1;
-  bulletType = 1;
-  rocketType = 1;
-  armorType = 1;
-  map = 1;
-
   player = new Tank();
   H_enemy = new HeavyEnemy(0, 0);
   healthPack = new Heal();
@@ -44,7 +32,6 @@ void setup() {
   //city1 = loadImage("");
   //city2Icon = loadImage("");
   //city2 = loadImage("");
-
   defaultBullet = loadImage("DefaultBulletIcon.png");
   armorBullet = loadImage("ArmorPiercingIcon.png");
   defaultRocket = loadImage("DefaultRocketIcon.png");
@@ -74,7 +61,6 @@ void setup() {
 void draw() {
   if (!play) {
     background(0);
-
     if (menuScreen == 1) {
       startScreen();
     } else if (menuScreen == 2) {
@@ -90,7 +76,6 @@ void draw() {
     noTint();
     noCursor();
     background(255);
-
     if (map == 1) {
       //image(plaza, 0, 0);
     } else if (map == 2) {
@@ -103,9 +88,7 @@ void draw() {
 
     player.update();
     player.display();
-
     infoPanel();
-
     if (player.health < 1) {
       gameOver();
     }
@@ -128,7 +111,6 @@ void draw() {
     Bullet b = bullets.get(i);
     b.update();
     b.display();
-
     if (b.isOffScreen()) {
       bullets.remove(i);
     }
@@ -139,7 +121,6 @@ void draw() {
     rocketCount = 1;
     r.update();
     r.display();
-
     if (r.isOffScreen()) {
       rocketCount = 0;
       rockets.remove(i);
@@ -184,21 +165,18 @@ void mousePressed() {
         if (mouseX > 20 && mouseX < 145 && mouseY > 863 && mouseY < 903) {
           menuScreen = 4;
         }
-
         if (mouseX > 645 && mouseX < 720 && mouseY > 753 && mouseY < 778) {
           bulletType = 1;
         }
         if (mouseX > 735 && mouseX < 810 && mouseY > 753 && mouseY < 778) {
           bulletType = 2;
         }
-
         if (mouseX > 645 && mouseX < 720 && mouseY > 805 && mouseY < 830) {
           rocketType = 1;
         }
         if (mouseX > 735 && mouseX < 810 && mouseY > 805 && mouseY < 830) {
           rocketType = 2;
         }
-
         if (mouseX > 645 && mouseX < 720 && mouseY > 860 && mouseY < 900) {
           armorType = 1;
         }
@@ -213,11 +191,9 @@ void mousePressed() {
         if (mouseX > 200 && mouseX < 400 && mouseY > 240 && mouseY < 270) {
           legacyMovement = !legacyMovement;
         }
-
         if (mouseX > 200 && mouseX < 300 && mouseY > 280 && mouseY < 310) {
           particles = !particles;
         }
-
         if (mouseX > 200 && mouseX < 277 && mouseY > 320 && mouseY < 350) {
           sound = !sound;
         }
@@ -229,7 +205,6 @@ void mousePressed() {
 void mouseWheel (MouseEvent event) {
   if (play) {
     float e = event.getCount();
-
     if (e > 0) {
       if (player.shootType == 1) {
         player.shootType = 2;
@@ -256,7 +231,6 @@ void keyPressed() {
   if (play) {
     if (key == 'w' || key == 'W' || keyCode == 38) player.movingForward = true;
     if (key == 's' || key == 'S' || keyCode == 40) player.movingBackward = true;
-
     if (legacyMovement) {
       if (key == 'a' || key == 'A' || keyCode == 37) player.movingLeft = true;
       if (key == 'd' || key == 'D' || keyCode == 39) player.movingRight = true;
@@ -264,14 +238,11 @@ void keyPressed() {
       if (key == 'a' || key == 'A' || keyCode == 37) player.turningLeft = true;
       if (key == 'd' || key == 'D' || keyCode == 39) player.turningRight = true;
     }
-
     if (keyCode == 49) player.shootType = 1;
     if (keyCode == 50) player.shootType = 2;
-
     if (key == 'p' || key == 'P') {
       pause();
     }
-
     if (key == 'r' || key == 'R') {
       if (player.shootType == 1) {
         if (bulletType == 1) {
@@ -308,7 +279,6 @@ void keyReleased() {
     if (key == 's' || key == 'S') player.movingBackward = false;
     if (keyCode == 38) player.movingForward = false;
     if (keyCode == 40) player.movingBackward = false;
-
     if (legacyMovement) {
       if (key == 'a' || key == 'A') player.movingLeft = false;
       if (key == 'd' || key == 'D') player.movingRight = false;
@@ -331,7 +301,6 @@ void infoPanel() {
   strokeWeight(2);
   fill(100, 115);
   rect(90, 870, 165, 60, 1);
-
   fill(255);
   textSize(25);
   text("Health: " + player.health, 75, 860);
@@ -380,7 +349,6 @@ void startScreen() {
   menuScreen = 1;
   fill(50);
   rect(630, 715, 280, 195, 10);
-
   fill(100);
   //Screens buttons
   rect(20, 768, 140, 43, 5);
@@ -463,13 +431,11 @@ void startScreen() {
   } else if (bulletType == 2) {
     text("Armor Piercing", 770, 745);
   }
-
   if (rocketType == 1) {
     text("Default Rockets", 780, 800);
   } else if (rocketType == 2) {
     text("Laser Guided", 780, 800);
   }
-
   if (armorType == 1) {
     text("Default Armor", 775, 855);
   } else if (armorType == 2) {
@@ -485,14 +451,12 @@ void startScreen() {
   if (mouseX > 735 && mouseX < 810 && mouseY > 753 && mouseY < 778) {
     text("Damage: 70 \nAmmo: 8 \nNon-Explosive", 180, 830);
   }
-
   if (mouseX > 645 && mouseX < 720 && mouseY > 805 && mouseY < 830) {
     text("Damage: 250 \nAmmo: 2 \nUnguided", 180, 830);
   }
   if (mouseX > 735 && mouseX < 810 && mouseY > 805 && mouseY < 830) {
     text("Damage: 200 \nAmmo: 3 \nCursor Guided", 180, 830);
   }
-
   if (mouseX > 645 && mouseX < 720 && mouseY > 860 && mouseY < 900) {
     text("Health: 1200 \nSpeed: 3 \nStandard Plating", 180, 830);
   }
@@ -502,7 +466,6 @@ void startScreen() {
   if (mouseX > 825 && mouseX < 900 && mouseY > 860 && mouseY < 900) {
     text("Health: 1750 \nSpeed: 2 \nSlower overall", 180, 830);
   }
-
   if (bulletType == 1) {
     noTint();
     image(defaultBullet, 655, 757);
@@ -544,7 +507,6 @@ void settingsScreen() {
   rect(200, 233, 280, 40, 5);
   rect(200, 285, 135, 40, 5);
   rect(200, 335, 105, 40, 5);
-
   fill(255);
   textSize(85);
   text("Settings", 100, 170);
@@ -563,13 +525,11 @@ void settingsScreen() {
   } else {
     text("Off", 490, 263);
   }
-
   if (particles) {
     text("On", 350, 315);
   } else {
     text("Off", 350, 315);
   }
-
   if (sound) {
     text("On", 320, 365);
   } else {
@@ -580,11 +540,9 @@ void settingsScreen() {
   if (mouseX > 200 && mouseX < 480 && mouseY > 233 && mouseY < 273) {
     text("Movement used in early prototype builds. \nApplies to enemies too", 430, 720);
   }
-
   if (mouseX > 200 && mouseX < 385 && mouseY > 285 && mouseY < 325) {
     text("Enable or disable every in game particle effect", 430, 720);
   }
-
   if (mouseX > 200 && mouseX < 305 && mouseY > 335 && mouseY < 375) {
     text("Enable or disable every in game sound", 430, 720);
   }
@@ -613,7 +571,6 @@ void gameOver() {
   if (player.health < 1) {
     fill(0, 190);
     rect(500, 500, 1200, 1200);
-
     fill(255);
     textSize(40);
     text("Game Over", 200, 400);
@@ -650,10 +607,8 @@ void pause() {
     if (!pause) {
       pause = true;
       noLoop();
-
       fill(0, 190);
       rect(400, 400, 1200, 1200);
-
       fill(255);
       textSize(60);
       text("Paused", 300, 400);
@@ -670,7 +625,6 @@ void pause() {
       text("-Scroll to switch ammo type", 170, 800);
       text("-Press P to pause the game", 170, 840);
       text("-Press R to reload", 150, 880);
-
       cursor();
     } else {
       pause = false;
