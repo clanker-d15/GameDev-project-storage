@@ -72,7 +72,7 @@ void setup() {
 }
 
 void draw() {
-  if (play == false) {
+  if (!play) {
     background(0);
 
     if (menuScreen == 1) {
@@ -86,7 +86,7 @@ void draw() {
     }
   }
 
-  if (play == true) {
+  if (play) {
     noTint();
     noCursor();
     background(255);
@@ -254,15 +254,15 @@ void keyPressed() {
   }
 
   if (play) {
-    if (key == 'w' || key == 'W' || keyCode == 38) player.movingForward;
-    if (key == 's' || key == 'S' || keyCode == 40) player.movingBackward;
+    if (key == 'w' || key == 'W' || keyCode == 38) player.movingForward = true;
+    if (key == 's' || key == 'S' || keyCode == 40) player.movingBackward = true;
 
     if (legacyMovement) {
-      if (key == 'a' || key == 'A' || keyCode == 37) player.movingLeft;
-      if (key == 'd' || key == 'D' || keyCode == 39) player.movingRight;
+      if (key == 'a' || key == 'A' || keyCode == 37) player.movingLeft = true;
+      if (key == 'd' || key == 'D' || keyCode == 39) player.movingRight = true;
     } else {
-      if (key == 'a' || key == 'A' || keyCode == 37) player.turningLeft;
-      if (key == 'd' || key == 'D' || keyCode == 39) player.turningRight;
+      if (key == 'a' || key == 'A' || keyCode == 37) player.turningLeft = true;
+      if (key == 'd' || key == 'D' || keyCode == 39) player.turningRight = true;
     }
 
     if (keyCode == 49) player.shootType = 1;
@@ -304,21 +304,21 @@ void keyPressed() {
 
 void keyReleased() {
   if (play) {
-    if (key == 'w' || key == 'W') !player.movingForward;
-    if (key == 's' || key == 'S') !player.movingBackward;
-    if (keyCode == 38) !player.movingForward;
-    if (keyCode == 40) !player.movingBackward;
+    if (key == 'w' || key == 'W') player.movingForward = false;
+    if (key == 's' || key == 'S') player.movingBackward = false;
+    if (keyCode == 38) player.movingForward = false;
+    if (keyCode == 40) player.movingBackward = false;
 
     if (legacyMovement) {
-      if (key == 'a' || key == 'A') !player.movingLeft;
-      if (key == 'd' || key == 'D') !player.movingRight;
-      if (keyCode == 37) !player.movingLeft;
-      if (keyCode == 39) !player.movingRight;
+      if (key == 'a' || key == 'A') player.movingLeft = false;
+      if (key == 'd' || key == 'D') player.movingRight = false;
+      if (keyCode == 37) player.movingLeft = false;
+      if (keyCode == 39) player.movingRight = false;
     } else {
-      if (key == 'a' || key == 'A') !player.turningLeft;
-      if (key == 'd' || key == 'D') !player.turningRight;
-      if (keyCode == 37) !player.turningLeft;
-      if (keyCode == 39) !player.turningRight;
+      if (key == 'a' || key == 'A') player.turningLeft = false;
+      if (key == 'd' || key == 'D') player.turningRight = false;
+      if (keyCode == 37) player.turningLeft = false;
+      if (keyCode == 39) player.turningRight = false;
     }
   }
 }
@@ -558,19 +558,19 @@ void settingsScreen() {
   text("Sound", 205, 365);
 
   textSize(30);
-  if (legacyMovement == true) {
+  if (legacyMovement) {
     text("On", 490, 263);
   } else {
     text("Off", 490, 263);
   }
 
-  if (particles == true) {
+  if (particles) {
     text("On", 350, 315);
   } else {
     text("Off", 350, 315);
   }
 
-  if (sound == true) {
+  if (sound) {
     text("On", 320, 365);
   } else {
     text("Off", 320, 365);
@@ -646,7 +646,7 @@ void creditsScreen() {
 }
 
 void pause() {
-  if (play == true && player.health > 0) {
+  if (play && player.health > 0) {
     if (!pause) {
       pause = true;
       noLoop();
