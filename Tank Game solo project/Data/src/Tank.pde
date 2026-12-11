@@ -1,20 +1,10 @@
 class Tank {
-  // Member Variables
   int health, speed, maxSpeed, healDelay, ammo, BulletReloadTime, RocketReloadTime, rocketAmmo, shootType, shootDelay;
-
   float x, y, vx, vy, angle, turretAngle, rotationSpeed, armorProtection, accel, friction;
-
   PImage base, turret;
-
-  boolean movingForward = false;
-  boolean movingBackward = false;
-  boolean movingLeft = false;
-  boolean movingRight = false;
-  boolean turningLeft = false;
-  boolean turningRight = false;
+  boolean movingForward = false, movingBackward = false, movingLeft = false, movingRight = false, turningLeft = false, turningRight = false;
 
   // Fix the rocket so it comes out of the tank turret's rocket launcher
-  // Remake the crosshair and ingame UI
   // Make the laser guided rockets work
   // Make the enemy work
 
@@ -67,7 +57,6 @@ class Tank {
       accel = 0.35;
       friction = 0.96;
     }
-
     base = loadImage("TankBase.png");
     turret = loadImage("TankTurret.png");
   }
@@ -75,20 +64,14 @@ class Tank {
   void display() {
     imageMode(CENTER);
     noCursor();
-
     pushMatrix();
     translate(x, y);
-
     rotate(angle - HALF_PI);
     image(base, 0, 0);
-
     pushMatrix();
-
     rotate(turretAngle - angle + HALF_PI);
-
     float pivotOffsetX = -2;
     float pivotOffsety = 7;
-
     image(turret, pivotOffsetX, pivotOffsety);
     popMatrix();
     popMatrix();
