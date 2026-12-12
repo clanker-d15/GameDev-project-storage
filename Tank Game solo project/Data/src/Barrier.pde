@@ -34,7 +34,7 @@ class Barrier {
 
   void display() {
     if (currentState == State.BROKEN) {
-      return; 
+      return;
     }
 
     if (wallType == 1) {
@@ -50,7 +50,7 @@ class Barrier {
       fill(255, 215, 0);   // Gold (Invincible)
       // image(invincibleWall, x, y, w, h);
     }
-    
+
     rect(x, y, w, h);
   }
 
@@ -71,8 +71,8 @@ class Barrier {
       return false; // Broken walls can't be collided with
     }
     return (x < otherX + otherW &&
-            x + w > otherX &&
-            y < otherY + otherH &&
-            y + h > otherY);
+      x + w > otherX &&
+      y < otherY + otherH &&
+      y + h > otherY);
   }
 }
