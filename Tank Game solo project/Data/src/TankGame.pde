@@ -7,7 +7,7 @@ import processing.video.*;
 
 Movie particleSample, legacyMovementSample, normalBulletSample, armorBulletSample, normalRocketSample, guidedRocketSample, DefaultArmorSample, explosiveArmorSample, heavyArmorSample;
 SoundFile shoot1, shoot2, shoot3, idle, move;
-PImage mouse, reloadMouse, defaultBullet, armorBullet, defaultRocket, guidedRocket, defaultArmor, explosiveArmor, heavyArmor, plazaIcon, plaza, city1Icon, city1, city2Icon, city2;
+PImage mouse, reloadMouse, defaultBulletIcon, armorBulletIcon, defaultRocketIcon, guidedRocketIcon, defaultArmorIcon, explosiveArmorIcon, heavyArmorIcon, plazaIcon, plaza, city1Icon, city1, city2Icon, city2;
 int tankOffScreen, menuScreen = 1, bulletType = 1, rocketType = 1, armorType = 1, map = 1, rocketCount;
 boolean play = false, pause = false, legacyMovement = false, particles = true, sound = true;
 
@@ -32,13 +32,13 @@ void setup() {
   //city1 = loadImage("");
   //city2Icon = loadImage("");
   //city2 = loadImage("");
-  defaultBullet = loadImage("DefaultBulletIcon.png");
-  armorBullet = loadImage("ArmorPiercingIcon.png");
-  defaultRocket = loadImage("DefaultRocketIcon.png");
-  guidedRocket = loadImage("");
-  defaultArmor = loadImage("");
-  explosiveArmor = loadImage("");
-  heavyArmor = loadImage("");
+  defaultBulletIcon = loadImage("DefaultBulletIcon.png");
+  armorBulletIcon = loadImage("ArmorPiercingIcon.png");
+  defaultRocketIcon = loadImage("DefaultRocketIcon.png");
+  guidedRocketIcon = loadImage("GuidedRocketIcon.png");
+  defaultArmorIcon = loadImage("");
+  explosiveArmorIcon = loadImage("");
+  heavyArmorIcon = loadImage("");
 
   //shoot1 = new SoundFile(this, "");
   //shoot2 = new SoundFile(this, "");
@@ -92,6 +92,7 @@ void draw() {
     if (player.health < 1) {
       gameOver();
     }
+    noTint();
     if (player.shootType == 1) {
       if (player.ammo > 0) {
         image(mouse, mouseX, mouseY);
@@ -187,7 +188,6 @@ void mousePressed() {
           armorType = 3;
         }
       } else if (menuScreen == 2) {
-        // Settings Buttons
         if (mouseX > 200 && mouseX < 400 && mouseY > 240 && mouseY < 270) {
           legacyMovement = !legacyMovement;
         }
@@ -319,9 +319,9 @@ void infoPanel() {
     translate(160, 870);
     rotate(radians(90));
     if (bulletType == 1) {
-      image(defaultBullet, 0, 0);
+      image(defaultBulletIcon, 0, 0);
     } else {
-      image(armorBullet, 0, 0);
+      image(armorBulletIcon, 0, 0);
     }
     popMatrix();
   } else {
@@ -338,7 +338,11 @@ void infoPanel() {
     }
     translate(160, 870);
     rotate(radians(90));
-    image(defaultRocket, 0, 0);
+    if (rocketType == 1) {
+      image(defaultRocketIcon, 0, 0);
+    } else {
+      image(guidedRocketIcon, 0, 0);
+    }
     popMatrix();
   }
 }
@@ -350,54 +354,50 @@ void startScreen() {
   fill(50);
   rect(630, 715, 280, 195, 10);
   fill(100);
-  //Screens buttons
   rect(20, 768, 140, 43, 5);
   rect(20, 817, 148, 40, 5);
   rect(20, 863, 125, 40, 5);
 
-  //Bullet buttons
   if (bulletType != 1) {
-     fill(65);
+    fill(65);
   } else {
     fill(100);
   }
   rect(645, 753, 75, 25, 5);
   if (bulletType != 2) {
-     fill(65);
+    fill(65);
   } else {
     fill(100);
   }
   rect(735, 753, 75, 25, 5);
 
-  //Rocket buttons
   if (rocketType != 1) {
-     fill(65);
+    fill(65);
   } else {
     fill(100);
   }
   rect(645, 805, 75, 25, 5);
   if (rocketType != 2) {
-     fill(65);
+    fill(65);
   } else {
     fill(100);
   }
   rect(735, 805, 75, 25, 5);
 
-  //Armor buttons
-   if (armorType != 1) {
-     fill(65);
+  if (armorType != 1) {
+    fill(65);
   } else {
     fill(100);
   }
   rect(645, 860, 75, 40, 5);
-   if (armorType != 2) {
-     fill(65);
+  if (armorType != 2) {
+    fill(65);
   } else {
     fill(100);
   }
   rect(735, 860, 75, 40, 5);
-   if (armorType != 3) {
-     fill(65);
+  if (armorType != 3) {
+    fill(65);
   } else {
     fill(100);
   }
@@ -468,27 +468,27 @@ void startScreen() {
   }
   if (bulletType == 1) {
     noTint();
-    image(defaultBullet, 655, 757);
+    image(defaultBulletIcon, 655, 757);
     tint(255, 120);
-    image(armorBullet, 745, 759);
+    image(armorBulletIcon, 745, 759);
   } else {
     tint(255, 120);
-    image(defaultBullet, 655, 757);
+    image(defaultBulletIcon, 655, 757);
     noTint();
-    image(armorBullet, 745, 759);
+    image(armorBulletIcon, 745, 759);
   }
   noTint();
 
   if (rocketType == 1) {
     noTint();
-    image(defaultRocket, 662, 810);
-    //tint(255, 127);
-    //image(guidedRocket, 745, 810);
+    image(defaultRocketIcon, 662, 810);
+    tint(255, 127);
+    image(guidedRocketIcon, 750, 810);
   } else {
     tint(255, 127);
-    image(defaultRocket, 662, 810);
-    //noTint();
-    //image(guidedRocket, 745, 810);
+    image(defaultRocketIcon, 662, 810);
+    noTint();
+    image(guidedRocketIcon, 750, 810);
   }
   noTint();
 
@@ -595,8 +595,8 @@ void creditsScreen() {
   text("-Complexity", 260, 295);
   text("-Battlefield Series (Primarly BF6)", 260, 400);
   text("YouTube - Complexity_628", 260, 510);
-  text("Twitter - Complexity_ (Or @P0tat0pratguy)", 260, 560);
-  text("Instagram - ", 260, 610);
+  text("Twitter - Complexity_", 260, 560);
+  text("Instagram - complexity_628", 260, 610);
 
   textSize(25);
   text("Press E to go back", 150, 205);
