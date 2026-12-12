@@ -69,25 +69,6 @@ class Tank {
     if (health < 0) {
       health = 0;
     }
-    if (armorType == 1) {
-      if (health < 1200) {
-        healDelay = 450;
-        healDelay--;
-      }
-    } else if (armorType == 2) {
-      if (health < 925) {
-        healDelay = 450;
-        healDelay--;
-      }
-    } else if (armorType == 3) {
-      if (health < 1750) {
-        healDelay = 450;
-        healDelay--;
-      }
-    }
-    if (healDelay < 1) {
-      healDelay = 0;
-    }
     if (health > 0) {
       if (armorType == 1) {
         if (health > 1200) {
