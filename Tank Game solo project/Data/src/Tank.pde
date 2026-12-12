@@ -4,7 +4,6 @@ class Tank {
   PImage base, turret;
   boolean movingForward = false, movingBackward = false, movingLeft = false, movingRight = false, turningLeft = false, turningRight = false;
 
-  // Fix the rocket so it comes out of the tank turret's rocket launcher
   // Make the enemy work
   // Make the maps and make them work
   // Iron out any bugs
@@ -74,7 +73,7 @@ class Tank {
         if (health > 1200) {
           health = 1200;
         }
-      } 
+      }
       if (armorType == 2) {
         if (health > 925) {
           health = 925;
