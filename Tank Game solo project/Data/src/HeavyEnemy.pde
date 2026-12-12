@@ -49,76 +49,7 @@ class HeavyEnemy {
   }
 
   void update() {
-    if (health < 0) {
-      health = 0;
-    }
-
-    if (health > 0) {
-      if (health > health) {
-        health = 1000;
-      }
-    }
-
-    if (movingForward) {
-      y -= speed;
-      angle = -HALF_PI;
-    }
-    if (movingBackward) {
-      y += speed;
-      angle = HALF_PI;
-    }
-    if (movingLeft) {
-      x -= speed;
-      angle = PI;
-    }
-    if (movingRight) {
-      x += speed;
-      angle = 0;
-    }
-
-    if (movingForward && movingRight) {
-      angle = -HALF_PI/2;
-      speed /= 2;
-    }
-    if (movingForward && movingLeft) {
-      angle = -10200;
-      speed /= 2;
-    }
-    if (movingBackward && movingRight) {
-      angle = HALF_PI/2;
-      speed /= 2;
-    }
-    if (movingBackward && movingLeft) {
-      angle = 10200;
-      speed /= 2;
-    }
-
-    if (movingForward && movingRight && movingLeft) {
-      angle = -HALF_PI;
-    }
-    if (movingBackward && movingRight && movingLeft) {
-      angle = HALF_PI;
-    }
-
-    if (movingBackward && movingLeft && movingForward && movingRight) {
-      speed = 0;
-    } else {
-      speed = 3;
-    }
-
-    if (ammo == 0) {
-      BulletReloadTime--;
-      shootDelay = 0;
-    }
-
-    if (BulletReloadTime < 0) {
-      BulletReloadTime = 200;
-      ammo = 12;
-      println("Heavy enemy reloaded | Heavy enemy ammo left: " + ammo);
-    }
   }
-
-  // Add a delay to shooting
 
   void shoot() {
     if (ammo > 1) {
