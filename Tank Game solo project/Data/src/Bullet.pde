@@ -48,7 +48,7 @@ class Bullet {
   boolean isHit(HeavyEnemy het) {
     float d = dist(x, y, het.x, het.y);
     if (d < 40) {
-      het.health -= bulletDamage * het.armorProtection;
+      het.health -= bulletDamage;
       return true;
     }
     return false;
