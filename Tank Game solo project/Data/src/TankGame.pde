@@ -1,6 +1,7 @@
 Tank player;
 HeavyEnemy H_enemy;
 Heal healthPack;
+Barrier mapBarriers;
 
 import processing.sound.*;
 import processing.video.*;
@@ -14,13 +15,13 @@ boolean play = false, pause = false, legacyMovement = false, particles = true, s
 ArrayList<Heal> healPack = new ArrayList<Heal>();
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 ArrayList<Rocket> rockets = new ArrayList<Rocket>();
-ArrayList<Barrier> barriers = new ArrayList<Barrier>();
 
 void setup() {
   size(925, 925);
   player = new Tank();
   H_enemy = new HeavyEnemy(0, 0);
   healthPack = new Heal();
+  mapBarriers = new barrier();
 
   mouse = loadImage("crossHair.png");
   reloadMouse = loadImage("ReloadCrosshair.png");
@@ -73,10 +74,13 @@ void draw() {
     background(255);
     if (map == 1) {
       //image(plaza, 0, 0);
+      //mapBarriers.map1();
     } else if (map == 2) {
       //image(city1, 0, 0);
+      //mapBarriers.map2();
     } else if (map == 3) {
       //image(city2, 0, 0);
+      //mapBarriers.map3();
     }
 
     // add enemies and health packs
