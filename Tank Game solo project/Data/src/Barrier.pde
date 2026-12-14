@@ -3,7 +3,7 @@ enum State {
 }
 
 class Barrier {
-  int x, y, w, h, wallType, health;
+  int x, y, w, h, wallType = int(random(1, 5)), health;
   PImage thinWall, basicWall, toughWall, invincibleWall;
   State currentState;
 
@@ -12,8 +12,6 @@ class Barrier {
     y = int(random(75, 825));
     w = int(random(5, 30));
     h = int(random(45, 125));
-
-    wallType = int(random(1, 5));
     currentState = State.UNBROKEN;
 
     if (wallType == 1) {
