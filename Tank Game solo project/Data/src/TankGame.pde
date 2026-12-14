@@ -11,7 +11,6 @@ PImage mouse, reloadMouse, defaultBulletIcon, armorBulletIcon, defaultRocketIcon
 int tankOffScreen, menuScreen = 1, bulletType = 1, rocketType = 1, armorType = 1, map = 1, rocketCount;
 boolean play = false, pause = false, legacyMovement = false, particles = true, sound = true;
 
-ArrayList<HeavyEnemy> H_enemies = new ArrayList<HeavyEnemy>();
 ArrayList<Heal> healPack = new ArrayList<Heal>();
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 ArrayList<Rocket> rockets = new ArrayList<Rocket>();
@@ -22,7 +21,6 @@ void setup() {
   player = new Tank();
   H_enemy = new HeavyEnemy(0, 0);
   healthPack = new Heal();
-  H_enemies.add(new HeavyEnemy(int(random(width)), -60));
 
   mouse = loadImage("crossHair.png");
   reloadMouse = loadImage("ReloadCrosshair.png");
