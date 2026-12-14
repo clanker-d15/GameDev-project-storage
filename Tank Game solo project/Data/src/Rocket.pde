@@ -1,13 +1,11 @@
 class Rocket {
   int rocketCount;
-  float x, y, speed, angle, rocketDamage, turnSpeed;
+  float x, y, speed, angle = player.turretAngle, rocketDamage, turnSpeed = 0.025;
   PImage normalRocket, guidedRocket;
 
   Rocket(float x, float y) {
     this.x = x;
     this.y = y;
-    angle = player.turretAngle;
-    turnSpeed = 0.025;
     if (rocketType == 1) {
       rocketDamage = 250;
       speed = 20;
