@@ -1,14 +1,6 @@
 class Heal {
-  int x, y, healAmount, counter;
-  PImage healthImage;
-
-  void setup() {
-    x = int(random(50, 850));
-    y = int(random(50, 850));
-    healAmount = 500;
-    healthImage = loadImage("Heal_Icon.png");
-    counter = 1500;
-  }
+  int x = int(random(50, 850)), y = int(random(50, 850)), healAmount = 500, counter = 1500;
+  PImage healthImage = loadImage("Heal_Icon.png");
 
   void update() {
     if (play == true) {
