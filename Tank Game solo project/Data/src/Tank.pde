@@ -1,7 +1,7 @@
 class Tank {
   int health, speed = 0, maxSpeed, ammo, BulletReloadTime, RocketReloadTime, rocketAmmo, shootType = 1, shootDelay;
   float x = width/2, y = 850, vx = 0, vy = 0, angle = -HALF_PI, turretAngle = HALF_PI, rotationSpeed = 0.03, armorProtection, accel, friction;
-  PImage base, turret;
+  PImage base = loadImage("TankBase.png"), turret = loadImage("TankTurret.png");
   boolean movingForward = false, movingBackward = false, movingLeft = false, movingRight = false, turningLeft = false, turningRight = false;
 
   // Make the enemy work
@@ -44,8 +44,6 @@ class Tank {
       accel = 0.35;
       friction = 0.96;
     }
-    base = loadImage("TankBase.png");
-    turret = loadImage("TankTurret.png");
   }
 
   void display() {
