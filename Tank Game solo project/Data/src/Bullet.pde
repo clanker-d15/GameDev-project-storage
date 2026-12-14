@@ -1,13 +1,9 @@
 class Bullet {
-  float x, y, w, h, speed, angle, bulletDamage;
+  float x, y, w = 2, h = 28, speed = 32, angle = player.turretAngle, bulletDamage;
 
   Bullet(float x, float y) {
     this.x = x;
     this.y = y;
-    w = 2;
-    h = 28;
-    speed = 32;
-    angle = player.turretAngle;
 
     if (bulletType == 1) {
       bulletDamage = 30;
