@@ -5,7 +5,7 @@ Heal healthPack;
 import processing.sound.*;
 import processing.video.*;
 
-Movie particleSample, legacyMovementSample, normalBulletSample, armorBulletSample, normalRocketSample, guidedRocketSample, DefaultArmorSample, explosiveArmorSample, heavyArmorSample;
+Movie defaultBulletSample, armorBulletSample, defaultRocketSample, guidedRocketSample, defaultArmorSample, reactiveArmorSample, heavyArmorSample;
 SoundFile shoot1, shoot2, shoot3, idle, move;
 PImage mouse, reloadMouse, defaultBulletIcon, armorBulletIcon, defaultRocketIcon, guidedRocketIcon, defaultArmorIcon, explosiveArmorIcon, heavyArmorIcon, plazaIcon, plaza, city1Icon, city1, city2Icon, city2;
 int tankOffScreen, menuScreen = 1, bulletType = 1, rocketType = 1, armorType = 1, map = 1, rocketCount;
@@ -46,15 +46,12 @@ void setup() {
   //idle = new SoundFile(this, "");
   //move = new SoundFile(this, "");
 
-  //particleSample = new Movie(this, "");
-  //legacyMovementSample = new Movie(this, "");
-  //detailsSample = new Movie(this, "");
-  //normalBulletSample = new Movie(this, "");
+  //defaultBulletSample = new Movie(this, "");
   //armorBulletSample = new Movie(this, "");
-  //normalRocketSample = new Movie(this, "");
+  //defaultRocketSample = new Movie(this, "");
   //guidedRocketSample = new Movie(this, "");
   //defaultArmorSample = new Movie(this, "");
-  //explosiveArmorSample = new Movie(this, "");
+  //reactiveArmorSample = new Movie(this, "");
   //heavyArmorSample = new Movie(this, "");
 }
 
