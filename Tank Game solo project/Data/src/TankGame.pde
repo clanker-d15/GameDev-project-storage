@@ -365,7 +365,6 @@ void startScreen() {
     fill(100);
   }
   rect(735, 753, 75, 25, 5);
-
   if (rocketType != 1) {
     fill(65);
   } else {
@@ -378,7 +377,6 @@ void startScreen() {
     fill(100);
   }
   rect(735, 805, 75, 25, 5);
-
   if (armorType != 1) {
     fill(65);
   } else {
@@ -550,13 +548,7 @@ void controlsScreen() {
   text("Controls", 100, 170);
 
   textSize(35);
-  text("-WASD or arrow keys for movement", 220, 270);
-  text("-1 to switch to bullets", 220, 320);
-  text("-2 to switch to rockets", 220, 370);
-  text("-Left Click to shoot", 220, 420);
-  text("-Scroll to switch ammo type", 220, 470);
-  text("-Press P to pause the game", 220, 520);
-  text("-Press R to reload", 220, 570);
+  text("-WASD or arrow keys for movement \n-1 to switch to bullets \n-2 to switch to rockets \n-Left Click to shoot \n-Scroll to switch ammo type \n-Press P to pause or unpause the game \n-Press R to reload", 220, 270);
 
   textSize(25);
   text("Press E to go back", 150, 215);
@@ -567,10 +559,10 @@ void gameOver() {
     fill(0, 190);
     rect(500, 500, 1200, 1200);
     fill(255);
-    textSize(40);
+    textSize(90);
     text("Game Over", 200, 400);
-    textSize(30);
-    text("Your tank was destroyed", 260, 440);
+    textSize(40);
+    text("Your tank was destroyed", 260, 460);
     noLoop();
   }
 }
@@ -589,9 +581,7 @@ void creditsScreen() {
   textSize(35);
   text("-Complexity", 260, 295);
   text("-Battlefield Series (Primarly BF6)", 260, 400);
-  text("YouTube - Complexity_628", 260, 510);
-  text("Twitter - Complexity_", 260, 560);
-  text("Instagram - complexity_628", 260, 610);
+  text("YouTube - Complexity_628 \nTwitter - Complexity_ \nInstagram - complexity_628", 260, 510);
 
   textSize(25);
   text("Press E to go back", 150, 205);
@@ -605,21 +595,15 @@ void pause() {
       fill(0, 190);
       rect(400, 400, 1200, 1200);
       fill(255);
-      textSize(60);
-      text("Paused", 300, 400);
+      textSize(90);
+      text("Paused", 300, 370);
 
       textSize(70);
       text("Controls", 150, 570);
 
       textSize(25);
-      text("Press 'P' to unpause", 380, 450);
-      text("-WASD or arrow keys for movement", 210, 640);
-      text("-1 to switch to bullets", 160, 680);
-      text("-2 to switch to rockets", 160, 720);
-      text("-Left Click to shoot", 155, 760);
-      text("-Scroll to switch ammo type", 170, 800);
-      text("-Press P to pause the game", 170, 840);
-      text("-Press R to reload", 150, 880);
+      text("Press 'P' to unpause", 380, 440);
+      text("-WASD or arrow keys for movement \n-1 to switch to bullets \n-2 to switch to rockets \n-Left Click to shoot \n-Scroll to switch ammo type \n-Press P to pause or unpause the game \n-Press R to reload", 210, 640);
       cursor();
     } else {
       pause = false;
