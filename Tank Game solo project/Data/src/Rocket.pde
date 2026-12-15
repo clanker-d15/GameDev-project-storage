@@ -27,11 +27,9 @@ class Rocket {
     if (rocketType == 2) {
       float targetAngle = atan2(mouseY - y, mouseX - x) - HALF_PI;
       float diff = targetAngle - angle;
-
       while (diff > PI)  diff -= TWO_PI;
       while (diff < -PI) diff += TWO_PI;
       angle += constrain(diff, -turnSpeed, turnSpeed);
-
       x += cos(angle + HALF_PI) * speed;
       y += sin(angle + HALF_PI) * speed;
     }
@@ -65,7 +63,6 @@ class Rocket {
     }
     return false;
   }
-
   boolean isHit(HeavyEnemy het) {
     float d = dist(x, y, het.x, het.y);
     if (d < 40) {
