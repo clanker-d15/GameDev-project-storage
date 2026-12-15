@@ -70,9 +70,12 @@ class Barrier {
       y + h > otherY);
   }
 
-  void map1() {}
+  void map1() {
+  }
 
-  void map2() {}
+  void map2() {
+  }
 
-  void map3() {}
+  void map3() {
+  }
 }
