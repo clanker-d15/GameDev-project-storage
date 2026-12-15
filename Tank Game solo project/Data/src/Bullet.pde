@@ -1,10 +1,9 @@
 class Bullet {
-  float x, y, w = 2, h = 28, speed = 32, angle = player.turretAngle, bulletDamage;
+  float x, y, w = 2, h = 28, speed = 34, angle = player.turretAngle, bulletDamage;
 
   Bullet(float x, float y) {
     this.x = x;
     this.y = y;
-
     if (bulletType == 1) {
       bulletDamage = 30;
     } else if (bulletType == 2) {
@@ -40,7 +39,6 @@ class Bullet {
     }
     return false;
   }
-
   boolean isHit(HeavyEnemy het) {
     float d = dist(x, y, het.x, het.y);
     if (d < 40) {
