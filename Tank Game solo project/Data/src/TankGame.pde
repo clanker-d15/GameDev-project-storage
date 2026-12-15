@@ -515,31 +515,27 @@ void startScreen() {
 
   //if (map == 1) {
   //  noTint();
-  //  image(plazaIcon, 662, 810);
+  //  image(plazaIcon, 200, 400);
   //  tint(255, 127);
-  //  image(city1Icon, 750, 810);
+  //  image(city1Icon, 400, 400);
   //  tint(255, 127);
-  //  image(city2Icon, 750, 810);
+  //  image(city2Icon, 600, 400);
   //} else if (map == 2) {
   // tint(255, 127);
-  //  image(plazaIcon, 662, 810);
+  //  image(plazaIcon, 200, 400);
   //  noTint();
-  //  image(city1Icon, 750, 810);
+  //  image(city1Icon, 400, 400);
   //  tint(255, 127);
-  //  image(city2Icon, 750, 810);
+  //  image(city2Icon, 600, 400);
   //} else if (map == 3) {
   //  tint(255, 127);
-  //  image(plazaIcon, 662, 810);
+  //  image(plazaIcon, 200, 400);
   //  tint(255, 127);
-  //  image(city1Icon, 750, 810);
+  //  image(city1Icon, 400, 400);
   //  noTint();
-  //  image(city2Icon, 750, 810);
+  //  image(city2Icon, 600, 400);
   //}
   //noTint();
-
-  //image(plazaIcon, 200, 400);
-  //image(city1Icon, 400, 400);
-  //image(city2Icon, 600, 400);
 }
 
 void settingsScreen() {
