@@ -47,6 +47,7 @@ class Tank {
   }
 
   void display() {
+    shininess(1.5);
     imageMode(CENTER);
     noCursor();
     pushMatrix();
