@@ -7,6 +7,7 @@ class Tank {
   // Make the enemy work
   // Make the maps and make them work
   // Iron out any bugs
+  // Add new tank variant?
 
   Tank() {
     if (bulletType == 1) {
