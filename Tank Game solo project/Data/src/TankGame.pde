@@ -4,9 +4,9 @@ Heal healthPack;
 Barrier mapBarriers;
 
 import processing.sound.*;
-import processing.video.*;
+//import processing.video.*;
 
-Movie defaultBulletSample, armorBulletSample, defaultRocketSample, guidedRocketSample, defaultArmorSample, reactiveArmorSample, heavyArmorSample;
+//Movie defaultBulletSample, armorBulletSample, defaultRocketSample, guidedRocketSample, defaultArmorSample, reactiveArmorSample, heavyArmorSample;
 SoundFile shoot1, shoot2, shoot3, idle, move;
 PImage mouse, reloadMouse, defaultBulletIcon, armorBulletIcon, defaultRocketIcon, guidedRocketIcon, defaultArmorIcon, explosiveArmorIcon, heavyArmorIcon, plazaIcon, plaza, city1Icon, city1, city2Icon, city2;
 int tankOffScreen, menuScreen = 1, bulletType = 1, rocketType = 1, armorType = 1, map = 1, rocketCount;
@@ -22,7 +22,7 @@ void setup() {
   player = new Tank();
   H_enemy = new HeavyEnemy(0, 0);
   healthPack = new Heal();
-  mapBarriers = new barrier();
+  mapBarriers = new Barrier();
 
   mouse = loadImage("crossHair.png");
   reloadMouse = loadImage("ReloadCrosshair.png");
@@ -400,11 +400,6 @@ void startScreen() {
     fill(100);
   }
   rect(825, 860, 75, 40, 5);
-
-  //Map buttons
-  //image(plazaIcon, 0, 0);
-  //image(city1Icon, 0, 0);
-  //image(city2Icon, 0, 0);
 
   fill(255);
   textSize(100);
