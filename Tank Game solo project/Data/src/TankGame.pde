@@ -489,9 +489,53 @@ void startScreen() {
   }
   noTint();
 
-  //image(defaultArmor, 0, 0);
-  //image(explosiveArmor, 0, 0);
-  //image(heavyArmor, 0, 0);
+  //if (armorType == 1) {
+  //  noTint();
+  //  image(defaultArmorIcon, 662, 810);
+  //  tint(255, 127);
+  //  image(reactiveArmorIcon, 750, 810);
+  //  tint(255, 127);
+  //  image(heavyArmorIcon, 750, 810);
+  //} else if (armorType == 2) {
+  // tint(255, 127);
+  //  image(defaultArmorIcon, 662, 810);
+  //  noTint();
+  //  image(reactiveArmorIcon, 750, 810);
+  //  tint(255, 127);
+  //  image(heavyArmorIcon, 750, 810);
+  //} else if (armorType == 3) {
+  //  tint(255, 127);
+  //  image(defaultArmorIcon, 662, 810);
+  //  tint(255, 127);
+  //  image(reactiveArmorIcon, 750, 810);
+  //  noTint();
+  //  image(heavyArmorIcon, 750, 810);
+  //}
+  //noTint();
+
+  //if (map == 1) {
+  //  noTint();
+  //  image(plazaIcon, 662, 810);
+  //  tint(255, 127);
+  //  image(city1Icon, 750, 810);
+  //  tint(255, 127);
+  //  image(city2Icon, 750, 810);
+  //} else if (map == 2) {
+  // tint(255, 127);
+  //  image(plazaIcon, 662, 810);
+  //  noTint();
+  //  image(city1Icon, 750, 810);
+  //  tint(255, 127);
+  //  image(city2Icon, 750, 810);
+  //} else if (map == 3) {
+  //  tint(255, 127);
+  //  image(plazaIcon, 662, 810);
+  //  tint(255, 127);
+  //  image(city1Icon, 750, 810);
+  //  noTint();
+  //  image(city2Icon, 750, 810);
+  //}
+  //noTint();
 
   //image(plazaIcon, 200, 400);
   //image(city1Icon, 400, 400);
