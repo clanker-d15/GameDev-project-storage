@@ -4,10 +4,12 @@ class Bullet {
   Bullet(float x, float y) {
     this.x = x;
     this.y = y;
+    if (player.tankType == 1) {
     if (bulletType == 1) {
       bulletDamage = 30;
     } else if (bulletType == 2) {
       bulletDamage = 70;
+    }
     }
   }
 
