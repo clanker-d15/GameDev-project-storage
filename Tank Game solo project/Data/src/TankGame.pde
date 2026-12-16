@@ -17,7 +17,6 @@ ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 ArrayList<Rocket> rockets = new ArrayList<Rocket>();
 
 void setup() {
-  smooth(3);
   size(925, 925);
   player = new Tank();
   H_enemy = new HeavyEnemy(0, 0);
@@ -56,6 +55,7 @@ void setup() {
 }
 
 void draw() {
+  smooth(3);
   if (!play) {
     background(0);
     if (menuScreen == 1) {
