@@ -4,11 +4,11 @@
 
 ### Shape Game
 
-![ShapeGame]()
+Add zip file download here
 
 ### Tank Game
 
-![TankGame]()
+#### The project is stored in this repository, open the file and download the most recent zip
 
 ## Term 2 Projects
 
@@ -16,4 +16,4 @@
 
 ![https://github.com/MarcoD-byte/culinarycarnage](URL)
 
-![]()
+
