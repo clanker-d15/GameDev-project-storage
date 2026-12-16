@@ -1,4 +1,4 @@
-# Franklin Roth's Game Dev Portfolio 2027
+# Franklin Roth's Game Dev Portfolio 2026-2027
 
 ## Term 1 Projects
 
@@ -14,6 +14,6 @@ Add zip file download here
 
 ### Culinary Carnage
 
-![https://github.com/MarcoD-byte/culinarycarnage](URL)
+![URL](https://github.com/MarcoD-byte/culinarycarnage)
 
 
