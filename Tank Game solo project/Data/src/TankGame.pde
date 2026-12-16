@@ -571,7 +571,7 @@ void settingsScreen() {
 
   textSize(20);
   if (mouseX > 200 && mouseX < 480 && mouseY > 233 && mouseY < 273) {
-    text("Movement used in early prototype builds. \nApplies to enemies too", 430, 720);
+    text("Movement used in early prototype builds", 430, 720);
   }
   if (mouseX > 200 && mouseX < 385 && mouseY > 285 && mouseY < 325) {
     text("Enable or disable every in game particle effect", 430, 720);
