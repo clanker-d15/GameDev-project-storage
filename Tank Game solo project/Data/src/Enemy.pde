@@ -16,20 +16,14 @@ class Enemy {
   void display() {
     if (health > 0) {
       imageMode(CENTER);
-
       pushMatrix();
-
       rotate(angle + HALF_PI);
       image(base, x, y);
-
       pushMatrix();
-
       float pivotOffsetX = -2;
       float pivotOffsety = 7;
-
       rotate(turretAngle - angle - HALF_PI);
       image(turret, pivotOffsetX, pivotOffsety);
-
       popMatrix();
       popMatrix();
     }
