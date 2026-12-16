@@ -1,4 +1,4 @@
-class HeavyEnemy {
+class Enemy {
   int x, y, health, damage, speed, shootDelay, BulletReloadTime, ammo, regenTime;
   float angle, turretAngle, spotDistance, stopDistance;
   PImage base, turret;
@@ -8,7 +8,7 @@ class HeavyEnemy {
   boolean movingLeft = false;
   boolean movingRight = false;
 
-  HeavyEnemy(int x, int y) {
+  Enemy(int x, int y) {
     x = width/6;
     y = 100;
     health = 1300;
@@ -22,8 +22,8 @@ class HeavyEnemy {
     BulletReloadTime = 190;
     shootDelay = 60;
 
-    base = loadImage("HeavyEnemyBase.png");
-    turret = loadImage("HeavyEnemyTurret.png");
+    base = loadImage("heavyEnemyBase.png");
+    turret = loadImage("heavyEnemyTurret.png");
   }
 
   void display() {
