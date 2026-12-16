@@ -1,5 +1,5 @@
 class Tank {
-  int health, speed = 0, maxSpeed, ammo, BulletReloadTime, RocketReloadTime, rocketAmmo, shootType = 1, shootDelay;
+  int health, speed = 0, maxSpeed, ammo, BulletReloadTime, RocketReloadTime, rocketAmmo, shootType = 1, shootDelay, tankType = 1;
   float x = width/2, y = 850, vx = 0, vy = 0, angle = -HALF_PI, turretAngle = HALF_PI, rotationSpeed = 0.03, armorProtection, accel, friction;
   PImage base = loadImage("TankBase.png"), turret = loadImage("TankTurret.png");
   boolean movingForward = false, movingBackward = false, movingLeft = false, movingRight = false, turningLeft = false, turningRight = false;
@@ -7,9 +7,10 @@ class Tank {
   // Make the enemy work
   // Make the maps and make them work
   // Iron out any bugs
-  // Add new tank variant?
+  // Add new tank variant (Abrams)?
 
   Tank() {
+    if (tankType == 1) {
     if (bulletType == 1) {
       ammo = 12;
       shootDelay = 20;
@@ -45,10 +46,12 @@ class Tank {
       accel = 0.35;
       friction = 0.96;
     }
+    } else {
+      
+    }
   }
 
   void display() {
-    shininess(1.5);
     imageMode(CENTER);
     noCursor();
     pushMatrix();
@@ -68,6 +71,7 @@ class Tank {
     if (health < 0) {
       health = 0;
     }
+    if (tankType == 1) {
     if (health > 0) {
       if (armorType == 1) {
         if (health > 1200) {
@@ -83,6 +87,7 @@ class Tank {
         if (health > 1750) {
           health = 1750;
         }
+      }
       }
 
       if (movingForward || movingBackward || movingLeft || movingRight) {
@@ -174,8 +179,13 @@ class Tank {
       }
       if (BulletReloadTime < 0) {
         if (bulletType == 1) {
+          if (tankType == 1) {
           BulletReloadTime = 200;
           ammo = 12;
+          } else {
+            BulletReloadTime = 200;
+            ammo = 1;
+          }
         } else {
           BulletReloadTime = 275;
           ammo = 8;
