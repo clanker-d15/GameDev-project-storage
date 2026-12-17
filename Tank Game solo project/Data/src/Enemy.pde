@@ -5,7 +5,11 @@ class Enemy {
   boolean movingForward = false, movingBackward = false, turningLeft = false, turningRight = false;
 
   Enemy(int x, int y) {
-    enemyType = ()
+    if (player.tankType == 1) {
+      enemyType = 1;
+    } else {
+      enemyType = 2;
+    }
   }
 
   void display() {
