@@ -1,5 +1,5 @@
 Tank player;
-HeavyEnemy H_enemy;
+Enemy enemy;
 Heal healthPack;
 Barrier mapBarriers;
 
@@ -19,7 +19,7 @@ ArrayList<Rocket> rockets = new ArrayList<Rocket>();
 void setup() {
   size(925, 925);
   player = new Tank();
-  H_enemy = new HeavyEnemy(0, 0);
+  enemy = new Enemy(0, 0);
   healthPack = new Heal();
   mapBarriers = new Barrier();
 
@@ -197,6 +197,9 @@ void mousePressed() {
         if (mouseX > 200 && mouseX < 277 && mouseY > 320 && mouseY < 350) {
           sound = !sound;
         }
+        if (mouseX > 200 && mouseX < 277 && mouseY > 320 && mouseY < 350) {
+
+        }
       }
     }
   }
@@ -351,6 +354,21 @@ void infoPanel() {
 void startScreen() {
   background(0);
   menuScreen = 1;
+  
+  if (player.tankType != 2) {
+    fill(40);
+  } else {
+    fill(100);
+  }
+  rect(540, 815, 100, 80, 10);
+  
+  if (player.tankType != 1) {
+    fill(40);
+  } else {
+    fill(100);
+  }
+  rect(540, 730, 100, 80, 10);
+  
   fill(50);
   rect(630, 715, 280, 195, 10);
   fill(100);
@@ -364,36 +382,42 @@ void startScreen() {
     fill(100);
   }
   rect(645, 753, 75, 25, 5);
+  
   if (bulletType != 2) {
     fill(65);
   } else {
     fill(100);
   }
   rect(735, 753, 75, 25, 5);
+  
   if (rocketType != 1) {
     fill(65);
   } else {
     fill(100);
   }
   rect(645, 805, 75, 25, 5);
+  
   if (rocketType != 2) {
     fill(65);
   } else {
     fill(100);
   }
   rect(735, 805, 75, 25, 5);
+  
   if (armorType != 1) {
     fill(65);
   } else {
     fill(100);
   }
   rect(645, 860, 75, 40, 5);
+  
   if (armorType != 2) {
     fill(65);
   } else {
     fill(100);
   }
   rect(735, 860, 75, 40, 5);
+  
   if (armorType != 3) {
     fill(65);
   } else {
