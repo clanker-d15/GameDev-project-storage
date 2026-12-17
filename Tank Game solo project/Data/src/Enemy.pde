@@ -1,12 +1,8 @@
 class Enemy {
-  int x = width/6, y = 100, health = 1300, damage = 35, speed = 3, shootDelay = 55, BulletReloadTime = 190, ammo = 12;
+  int x = width/6, y = 100, health = 1300, damage = 35, speed = 3, shootDelay = 55, BulletReloadTime = 190, ammo = 12, enemyType;
   float angle = HALF_PI, turretAngle = -HALF_PI, spotDistance = 550, stopDistance = 100;
   PImage base, turret;
-
-  boolean movingForward = false;
-  boolean movingBackward = false;
-  boolean movingLeft = false;
-  boolean movingRight = false;
+  boolean movingForward = false, movingBackward = false, turningLeft = false, turningRight = false;
 
   Enemy(int x, int y) {
     base = loadImage("LightEnemyBase.png");
@@ -16,6 +12,7 @@ class Enemy {
   void display() {
     if (health > 0) {
       imageMode(CENTER);
+      if (enemyType == 1) {
       pushMatrix();
       rotate(angle + HALF_PI);
       image(base, x, y);
@@ -26,6 +23,7 @@ class Enemy {
       image(turret, pivotOffsetX, pivotOffsety);
       popMatrix();
       popMatrix();
+      }
     }
   }
 
