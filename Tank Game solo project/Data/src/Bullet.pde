@@ -44,10 +44,10 @@ class Bullet {
     }
     return false;
   }
-  boolean isHit(HeavyEnemy het) {
-    float d = dist(x, y, het.x, het.y);
+  boolean isHit(Enemy et) {
+    float d = dist(x, y, et.x, et.y);
     if (d < 40) {
-      het.health -= bulletDamage;
+      et.health -= bulletDamage;
       return true;
     }
     return false;
