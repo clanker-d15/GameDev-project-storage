@@ -5,12 +5,12 @@ class Bullet {
     this.x = x;
     this.y = y;
     if (player.tankType == 1) {
-    speed = 34;
-    if (bulletType == 1) {
-      bulletDamage = 30;
-    } else if (bulletType == 2) {
-      bulletDamage = 70;
-    }
+      speed = 34;
+      if (bulletType == 1) {
+        bulletDamage = 30;
+      } else {
+        bulletDamage = 70;
+      }
     } else {
       speed = 30;
     }
