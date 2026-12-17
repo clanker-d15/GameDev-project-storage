@@ -54,6 +54,7 @@ class Tank {
   void display() {
     imageMode(CENTER);
     noCursor();
+    if (tankType == 1) {
     pushMatrix();
     translate(x, y);
     rotate(angle - HALF_PI);
@@ -65,6 +66,9 @@ class Tank {
     image(turret, pivotOffsetX, pivotOffsety);
     popMatrix();
     popMatrix();
+    } else {
+    
+    }
   }
 
   void update() {
