@@ -13,8 +13,8 @@ class Tank {
     if (tankType == 1) {
     if (bulletType == 1) {
       ammo = 12;
-      shootDelay = 20;
       BulletReloadTime = 200;
+      shootDelay = 25;
     } else if (bulletType == 2) {
       ammo = 8;
       shootDelay = 40;
