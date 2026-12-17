@@ -9,7 +9,7 @@ class Rocket {
     if (rocketType == 1) {
       rocketDamage = 250;
       speed = 20;
-    } else if (rocketType == 2) {
+    } else {
       rocketDamage = 200;
       speed = 16;
     }
@@ -23,8 +23,7 @@ class Rocket {
     if (rocketType == 1) {
       x += cos(angle + HALF_PI) * speed;
       y += sin(angle + HALF_PI) * speed;
-    }
-    if (rocketType == 2) {
+    } else {
       float targetAngle = atan2(mouseY - y, mouseX - x) - HALF_PI;
       float diff = targetAngle - angle;
       while (diff > PI)  diff -= TWO_PI;
