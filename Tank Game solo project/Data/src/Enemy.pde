@@ -1,12 +1,11 @@
 class Enemy {
   int x = width/6, y = 100, health = 1300, damage = 35, speed = 3, shootDelay = 55, BulletReloadTime = 190, ammo = 12, enemyType;
   float angle = HALF_PI, turretAngle = -HALF_PI, spotDistance = 550, stopDistance = 100;
-  PImage base, turret;
+  PImage base = loadImage("LightEnemyBase.png"), turret = loadImage("LightEnemyTurret.png");
   boolean movingForward = false, movingBackward = false, turningLeft = false, turningRight = false;
 
   Enemy(int x, int y) {
-    base = loadImage("LightEnemyBase.png");
-    turret = loadImage("LightEnemyTurret.png");
+    enemyType = ()
   }
 
   void display() {
