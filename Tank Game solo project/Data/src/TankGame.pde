@@ -63,6 +63,10 @@ void draw() {
     } else if (menuScreen == 4) {
       creditsScreen();
     }
+    if (menuScreen != 1) {
+      textSize(25);
+      text("Press E to go back", 150, 750);
+    }
   } else {
     noTint();
     noCursor();
@@ -498,9 +502,6 @@ void settingsScreen() {
   textSize(85);
   text("Settings", 100, 170);
 
-  textSize(25);
-  text("Press E to go back", 150, 215);
-
   textSize(35);
   text("Particles", 205, 315);
   text("Sound", 205, 365);
@@ -530,9 +531,6 @@ void controlsScreen() {
 
   textSize(35);
   text("-WASD or arrow keys for movement \n-1 to switch to bullets \n-2 to switch to rockets \n-Left Click to shoot \n-Scroll to switch ammo type \n-Press P to pause or unpause the game \n-Press R to reload", 220, 270);
-
-  textSize(25);
-  text("Press E to go back", 150, 215);
 }
 
 void gameOver() {
@@ -563,9 +561,6 @@ void creditsScreen() {
   text("-Complexity", 260, 295);
   text("-Battlefield Series (Primarly BF6)", 260, 400);
   text("YouTube - Complexity_628 \nTwitter - Complexity_ \nInstagram - complexity_628", 260, 510);
-
-  textSize(25);
-  text("Press E to go back", 150, 205);
 }
 
 void pause() {
