@@ -294,6 +294,7 @@ void infoPanel() {
       }
       popMatrix();
     }
+    // Add tint to bar when health is low
     rectMode(CORNER);
     rect(20, 838, hw, 12);
     fill(255, 0);
