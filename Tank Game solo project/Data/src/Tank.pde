@@ -29,6 +29,15 @@ class Tank {
       popMatrix();
       popMatrix();
     } else {
+      pushMatrix();
+      translate(x, y);
+      rotate(angle - HALF_PI);
+      //image();
+      pushMatrix();
+      rotate(turretAngle - angle + HALF_PI);
+      //image();
+      popMatrix();
+      popMatrix();
     }
   }
 
@@ -140,24 +149,53 @@ class Tank {
 
       if (armorType == 1) {
         health = 1200;
-        maxSpeed = 3;
+        maxSpeed = 4;
         armorProtection = 0.9;
         accel = 0.4;
         friction = 0.93;
       } else if (armorType == 2) {
         health = 925;
-        maxSpeed = 4;
+        maxSpeed = 5;
         armorProtection = 0;
         accel = 0.5;
         friction = 0.91;
       } else if (armorType == 3) {
         health = 1750;
-        maxSpeed = 2;
+        maxSpeed = 3;
         armorProtection = 0.5;
         accel = 0.35;
         friction = 0.96;
       }
     } else {
+      //if (bulletType == 1) {
+      //  ammo = 12;
+      //  BulletReloadTime = 200;
+      //  shootDelay = 25;
+      //} else {
+      //  ammo = 8;
+      //  shootDelay = 40;
+      //  BulletReloadTime = 275;
+      //}
+
+      //if (armorType == 1) {
+      //  health = 1800;
+      //  maxSpeed = 3;
+      //  armorProtection = 0.9;
+      //  accel = 0.4;
+      //  friction = 0.93;
+      //} else if (armorType == 2) {
+      //  health = 1350;
+      //  maxSpeed = 4;
+      //  armorProtection = 0;
+      //  accel = 0.5;
+      //  friction = 0.91;
+      //} else if (armorType == 3) {
+      //  health = 2500;
+      //  maxSpeed = 2;
+      //  armorProtection = 0.5;
+      //  accel = 0.35;
+      //  friction = 0.96;
+      //}
     }
   }
 }
