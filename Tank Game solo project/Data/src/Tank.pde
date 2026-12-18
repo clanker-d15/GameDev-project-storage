@@ -7,6 +7,7 @@ class Tank {
   // Make the enemy work
   // Make the maps and make them work
   // Iron out any bugs
+  // Remake tank cursor
 
   Tank() {
     smooth(3);
@@ -44,7 +45,6 @@ class Tank {
           if (health > 1750) health = 1750;
         }
       }
-
       if (movingForward || movingBackward || movingLeft || movingRight) {
         // move.play();
       } else {
