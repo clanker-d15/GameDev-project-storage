@@ -9,6 +9,7 @@ class Tank {
   // Iron out any bugs
 
   Tank() {
+    smooth(3);
     if (tankType == 1) {
       if (bulletType == 1) {
         ammo = 12;
