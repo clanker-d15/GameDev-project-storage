@@ -191,9 +191,7 @@ void keyPressed() {
     } else {
       if (key == 'e' || key == 'E') menuScreen = 1;
     }
-  }
-
-  if (play) {
+  } else {
     if (key == 'w' || key == 'W' || keyCode == 38) player.movingForward = true;
     if (key == 's' || key == 'S' || keyCode == 40) player.movingBackward = true;
     if (key == 'a' || key == 'A' || keyCode == 37) player.turningLeft = true;
@@ -293,14 +291,14 @@ void startScreen() {
   background(0);
   menuScreen = 1;
 
-  if (player.tankType != 2) {
+  if (player.tankType == 1) {
     fill(40);
   } else {
     fill(100);
   }
   rect(540, 815, 100, 80, 10);
 
-  if (player.tankType != 1) {
+  if (player.tankType == 2) {
     fill(40);
   } else {
     fill(100);
@@ -390,12 +388,12 @@ void startScreen() {
     textSize(20);
     if (bulletType == 1) {
       text("Default Bullets", 770, 745);
-    } else if (bulletType == 2) {
+    } else {
       text("Armor Piercing", 770, 745);
     }
     if (rocketType == 1) {
       text("Default Rockets", 780, 800);
-    } else if (rocketType == 2) {
+    } else {
       text("Laser Guided", 780, 800);
     }
     if (armorType == 1) {
