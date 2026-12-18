@@ -74,17 +74,11 @@ class Tank {
     } else {
       if (tankType == 1) {
         if (armorType == 1) {
-          if (health > 1200) {
-            health = 1200;
-          }
+          if (health > 1200) health = 1200;
         } else if (armorType == 2) {
-          if (health > 925) {
-            health = 925;
-          }
+          if (health > 925) health = 925;
         } else if (armorType == 3) {
-          if (health > 1750) {
-            health = 1750;
-          }
+          if (health > 1750) health = 1750;
         }
       }
 
@@ -124,12 +118,8 @@ class Tank {
     x = constrain(x, 0, width);
     y = constrain(y, 0, height);
 
-    if (ammo == 0) {
-      BulletReloadTime--;
-    }
-    if (rocketAmmo == 0) {
-      RocketReloadTime--;
-    }
+    if (ammo == 0) BulletReloadTime--;
+    if (rocketAmmo == 0) RocketReloadTime--;
     if (BulletReloadTime < 0) {
       if (bulletType == 1) {
         if (tankType == 1) {
@@ -157,18 +147,11 @@ class Tank {
 
   void shoot() {
     if (shootType == 1) {
-      if (ammo > 0) {
-        ammo--;
-      } else {
-        ammo = 0;
-      }
-    }
-    if (shootType == 2) {
-      if (rocketAmmo > 0) {
-        rocketAmmo--;
-      } else {
-        rocketAmmo = 0;
-      }
+      if (ammo > 0) ammo--;
+      if (ammo < 1) ammo = 0;
+    } else {
+      if (rocketAmmo > 0) rocketAmmo--;
+      if (rocketAmmo < 1) rocketAmmo = 0;
     }
   }
 
