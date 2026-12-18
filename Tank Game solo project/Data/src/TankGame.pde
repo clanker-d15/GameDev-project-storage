@@ -89,17 +89,19 @@ void draw() {
     infoPanel();
     if (player.health < 1) gameOver();
     noTint();
-    if (player.shootType == 1) {
-      if (player.ammo > 0) {
-        image(mouse, mouseX, mouseY);
+    if (player.health != 0) {
+      if (player.shootType == 1) {
+        if (player.ammo > 0) {
+          image(mouse, mouseX, mouseY);
+        } else {
+          image(reloadMouse, mouseX, mouseY);
+        }
       } else {
-        image(reloadMouse, mouseX, mouseY);
-      }
-    } else {
-      if (player.rocketAmmo > 0) {
-        image(mouse, mouseX, mouseY);
-      } else {
-        image(reloadMouse, mouseX, mouseY);
+        if (player.rocketAmmo > 0) {
+          image(mouse, mouseX, mouseY);
+        } else {
+          image(reloadMouse, mouseX, mouseY);
+        }
       }
     }
   }
@@ -192,6 +194,7 @@ void keyPressed() {
   if (!play) {
     if (menuScreen == 1) {
       if (key == ENTER) play = true;
+      player.applyLoadout();
     } else {
       if (key == 'e' || key == 'E') menuScreen = 1;
     }
@@ -539,9 +542,9 @@ void gameOver() {
     rect(500, 500, 1200, 1200);
     fill(255);
     textSize(90);
-    text("Game Over", 200, 400);
-    textSize(40);
-    text("Your tank was destroyed", 260, 460);
+    text("Game Over", 450, 400);
+    textSize(35);
+    text("Your tank was destroyed", 510, 470);
     noLoop();
   }
 }
