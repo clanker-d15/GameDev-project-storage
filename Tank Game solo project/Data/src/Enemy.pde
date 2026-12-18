@@ -5,11 +5,8 @@ class Enemy {
   boolean movingForward = false, movingBackward = false, turningLeft = false, turningRight = false;
 
   Enemy(int x, int y) {
-    if (player.tankType == 1) {
-      enemyType = 1;
-    } else {
-      enemyType = 2;
-    }
+    if (player.tankType == 1) enemyType = 1;
+    if (player.tankType == 2) enemyType = 2;
   }
 
   void display() {
@@ -36,9 +33,7 @@ class Enemy {
   void shoot() {
     if (ammo > 1) {
       ammo--;
-      println("Heavy enemy shot bullet | Heavy enemy ammo left: " + ammo);
     } else {
-      println("Heavy enemy reloading...");
       ammo = 0;
     }
   }
