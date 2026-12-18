@@ -8,7 +8,7 @@ import processing.sound.*;
 //Movie defaultBulletSample, armorBulletSample, defaultRocketSample, guidedRocketSample, defaultArmorSample, reactiveArmorSample, heavyArmorSample;
 SoundFile shoot1, shoot2, shoot3, idle, move;
 PImage mouse, reloadMouse, defaultBulletIcon, armorBulletIcon, defaultRocketIcon, guidedRocketIcon, defaultArmorIcon, explosiveArmorIcon, heavyArmorIcon, plazaIcon, plaza, city1Icon, city1, city2Icon, city2;
-int tankOffScreen, menuScreen = 1, bulletType = 1, rocketType = 1, armorType = 1, map = 1, rocketCount;
+int tankOffScreen, menuScreen = 1, bulletType = 1, rocketType = 1, armorType = 1, map = 1, rocketCount, hw = 120;
 boolean play = false, pause = false, particles = true, sound = true;
 
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
@@ -104,6 +104,8 @@ void draw() {
         }
       }
     }
+
+    hw = player.health/10;
   }
 
   for (int i = bullets.size() - 1; i >= 0; i--) {
@@ -240,56 +242,64 @@ void keyReleased() {
 }
 
 void infoPanel() {
-  textAlign(CENTER, CENTER);
-  rectMode(CENTER);
-  imageMode(CENTER);
-  stroke(127);
-  strokeWeight(2);
-  fill(100, 115);
-  rect(90, 870, 165, 60, 1);
-  fill(255);
-  textSize(25);
-  text("Health: " + player.health, 75, 860);
-  if (player.shootType == 1) {
-    if (player.ammo > 0) {
-      text("Ammo: " + player.ammo, 65, 880);
+  if (player.health != 0) {
+    textAlign(CENTER, CENTER);
+    rectMode(CENTER);
+    imageMode(CENTER);
+    stroke(127);
+    strokeWeight(2);
+    fill(100, 115);
+    rect(90, 870, 170, 75, 2);
+    fill(255);
+    textSize(25);
+    text("Health: " + player.health, 75, 860);
+    if (player.shootType == 1) {
+      if (player.ammo > 0) {
+        text("Ammo: " + player.ammo, 65, 880);
+      } else {
+        text("Reloading...", 72, 880);
+      }
+      pushMatrix();
+      if (player.ammo < 1) {
+        tint(150);
+      } else {
+        noTint();
+      }
+      translate(160, 870);
+      rotate(radians(90));
+      if (bulletType == 1) {
+        image(defaultBulletIcon, 0, 0);
+      } else {
+        image(armorBulletIcon, 0, 0);
+      }
+      popMatrix();
     } else {
-      text("Reloading...", 72, 880);
+      if (player.rocketAmmo > 0) {
+        text("Rockets: " + player.rocketAmmo, 65, 880);
+      } else {
+        text("Reloading...", 72, 880);
+      }
+      pushMatrix();
+      if (player.rocketAmmo < 1) {
+        tint(150);
+      } else {
+        noTint();
+      }
+      translate(160, 870);
+      rotate(radians(90));
+      if (rocketType == 1) {
+        image(defaultRocketIcon, 0, 0);
+      } else {
+        image(guidedRocketIcon, 0, 0);
+      }
+      popMatrix();
     }
-    pushMatrix();
-    if (player.ammo < 1) {
-      tint(150);
-    } else {
-      noTint();
-    }
-    translate(160, 870);
-    rotate(radians(90));
-    if (bulletType == 1) {
-      image(defaultBulletIcon, 0, 0);
-    } else {
-      image(armorBulletIcon, 0, 0);
-    }
-    popMatrix();
-  } else {
-    if (player.rocketAmmo > 0) {
-      text("Rockets: " + player.rocketAmmo, 65, 880);
-    } else {
-      text("Reloading...", 72, 880);
-    }
-    pushMatrix();
-    if (player.rocketAmmo < 1) {
-      tint(150);
-    } else {
-      noTint();
-    }
-    translate(160, 870);
-    rotate(radians(90));
-    if (rocketType == 1) {
-      image(defaultRocketIcon, 0, 0);
-    } else {
-      image(guidedRocketIcon, 0, 0);
-    }
-    popMatrix();
+    rectMode(CORNER);
+    rect(20, 838, hw, 12);
+    fill(255, 0);
+    rect(20, 838, 120, 12);
+    strokeWeight(0);
+    rectMode(CENTER);
   }
 }
 
