@@ -63,9 +63,7 @@ void draw() {
     } else if (menuScreen == 4) {
       creditsScreen();
     }
-  }
-
-  if (play) {
+  } else {
     noTint();
     noCursor();
     background(255);
