@@ -8,19 +8,11 @@ class Barrier {
   State currentState;
 
   Barrier() {
-    x = int(random(75, 825));
-    y = int(random(75, 825));
-    w = int(random(5, 30));
-    h = int(random(45, 125));
-
-    wallType = int(random(1, 5));
     currentState = State.UNBROKEN;
-
     if (wallType == 1) health = 100;
     if (wallType == 2) health = 250;
     if (wallType == 3) health = 600;
     if (wallType == 4) health = 2147483646;
-
 
     // thinWall = loadImage("thin.png");
     // basicWall = loadImage("basic.png");
