@@ -1,6 +1,6 @@
 class Tank {
   int health, speed = 0, maxSpeed, ammo, BulletReloadTime, RocketReloadTime, rocketAmmo, shootType = 1, shootDelay, tankType = 1;
-  float x = width/2, y = 850, vx = 0, vy = 0, angle = -HALF_PI, turretAngle = HALF_PI, rotationSpeed = 0.03, armorProtection, accel, friction;
+  float x = width/2, y = 850, vx = 0, vy = 0, angle = -HALF_PI, turretAngle = HALF_PI, rotationSpeed, armorProtection, accel, friction;
   PImage base = loadImage("TankBase.png"), turret = loadImage("TankTurret.png");
   boolean movingForward = false, movingBackward = false, movingLeft = false, movingRight = false, turningLeft = false, turningRight = false;
 
@@ -8,6 +8,7 @@ class Tank {
   // Make the maps and make them work
   // Iron out any bugs
   // Remake tank cursor
+  // Make ABRAMS
 
   Tank() {
     smooth(3);
@@ -129,6 +130,7 @@ class Tank {
 
   void applyLoadout() {
     if (tankType == 1) {
+      rotationSpeed = 0.03;
       if (bulletType == 1) {
         ammo = 12;
         BulletReloadTime = 200;
@@ -167,35 +169,33 @@ class Tank {
         friction = 0.96;
       }
     } else {
-      //if (bulletType == 1) {
-      //  ammo = 12;
-      //  BulletReloadTime = 200;
-      //  shootDelay = 25;
-      //} else {
-      //  ammo = 8;
-      //  shootDelay = 40;
-      //  BulletReloadTime = 275;
-      //}
+      ammo = 1;
+      rotationSpeed = 0.025;
+      if (bulletType == 1) {
+        BulletReloadTime = 150;
+      } else {
+        BulletReloadTime = 180;
+      }
 
-      //if (armorType == 1) {
-      //  health = 1800;
-      //  maxSpeed = 3;
-      //  armorProtection = 0.9;
-      //  accel = 0.4;
-      //  friction = 0.93;
-      //} else if (armorType == 2) {
-      //  health = 1350;
-      //  maxSpeed = 4;
-      //  armorProtection = 0;
-      //  accel = 0.5;
-      //  friction = 0.91;
-      //} else if (armorType == 3) {
-      //  health = 2500;
-      //  maxSpeed = 2;
-      //  armorProtection = 0.5;
-      //  accel = 0.35;
-      //  friction = 0.96;
-      //}
+      if (armorType == 1) {
+        health = 1850;
+        maxSpeed = 3;
+        armorProtection = 0.5;
+        accel = 0.35;
+        friction = 0.93;
+      } else if (armorType == 2) {
+        health = 1400;
+        maxSpeed = 4;
+        armorProtection = 0.7;
+        accel = 0.45;
+        friction = 0.91;
+      } else if (armorType == 3) {
+        health = 2400;
+        maxSpeed = 2;
+        armorProtection = 0.3;
+        accel = 0.25;
+        friction = 0.96;
+      }
     }
   }
 }
