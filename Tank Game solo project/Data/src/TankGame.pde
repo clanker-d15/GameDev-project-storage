@@ -155,18 +155,38 @@ void mousePressed() {
       }
     } else {
       if (menuScreen == 1) {
+        if (mouseX > 540 && mouseX < 630 && mouseY > 815 && mouseY < 895) {
+          player.tankType = 2;
+          bulletType = 1;
+          rocketType = 1;
+          armorType = 1;
+        }
+        if (mouseX > 540 && mouseX < 630 && mouseY > 730 && mouseY < 810) {
+          player.tankType = 1;
+          bulletType = 1;
+          rocketType = 1;
+          armorType = 1;
+        }
+
         if (mouseX > 20 && mouseX < 160 && mouseY > 768 && mouseY < 811) menuScreen = 2;
         if (mouseX > 20 && mouseX < 168 && mouseY > 817 && mouseY < 857) menuScreen = 3;
         if (mouseX > 20 && mouseX < 145 && mouseY > 863 && mouseY < 903) menuScreen = 4;
-        if (mouseX > 645 && mouseX < 720 && mouseY > 753 && mouseY < 778) bulletType = 1;
-        if (mouseX > 735 && mouseX < 810 && mouseY > 753 && mouseY < 778) bulletType = 2;
-        if (mouseX > 645 && mouseX < 720 && mouseY > 805 && mouseY < 830) rocketType = 1;
-        if (mouseX > 735 && mouseX < 810 && mouseY > 805 && mouseY < 830) rocketType = 2;
-        if (mouseX > 645 && mouseX < 720 && mouseY > 860 && mouseY < 900) armorType = 1;
-        if (mouseX > 735 && mouseX < 810 && mouseY > 860 && mouseY < 900) armorType = 2;
-        if (mouseX > 825 && mouseX < 900 && mouseY > 860 && mouseY < 900) armorType = 3;
-        if (mouseX > 540 && mouseX < 630 && mouseY > 815 && mouseY < 895) player.tankType = 2;
-        if (mouseX > 540 && mouseX < 630 && mouseY > 730 && mouseY < 810) player.tankType = 1;
+        if (player.tankType == 1) {
+          if (mouseX > 645 && mouseX < 720 && mouseY > 753 && mouseY < 778) bulletType = 1;
+          if (mouseX > 735 && mouseX < 810 && mouseY > 753 && mouseY < 778) bulletType = 2;
+          if (mouseX > 645 && mouseX < 720 && mouseY > 805 && mouseY < 830) rocketType = 1;
+          if (mouseX > 735 && mouseX < 810 && mouseY > 805 && mouseY < 830) rocketType = 2;
+          if (mouseX > 645 && mouseX < 720 && mouseY > 860 && mouseY < 900) armorType = 1;
+          if (mouseX > 735 && mouseX < 810 && mouseY > 860 && mouseY < 900) armorType = 2;
+          if (mouseX > 825 && mouseX < 900 && mouseY > 860 && mouseY < 900) armorType = 3;
+        } else {
+          if (mouseX > 645 && mouseX < 720 && mouseY > 765 && mouseY < 805) bulletType = 1;
+          if (mouseX > 735 && mouseX < 810 && mouseY > 765 && mouseY < 805) bulletType = 2;
+          if (mouseX > 825 && mouseX < 900 && mouseY > 765 && mouseY < 805) bulletType = 3;
+          if (mouseX > 645 && mouseX < 720 && mouseY > 855 && mouseY < 895) armorType = 1;
+          if (mouseX > 735 && mouseX < 810 && mouseY > 855 && mouseY < 895) armorType = 2;
+          if (mouseX > 825 && mouseX < 900 && mouseY > 855 && mouseY < 895) armorType = 3;
+        }
       } else if (menuScreen == 2) {
         if (mouseX > 200 && mouseX < 300 && mouseY > 280 && mouseY < 310) particles = false;
         if (mouseX > 200 && mouseX < 277 && mouseY > 320 && mouseY < 350) sound = false;
@@ -177,17 +197,19 @@ void mousePressed() {
 
 void mouseWheel (MouseEvent event) {
   if (play) {
-    float e = event.getCount();
-    if (e > 0) {
-      if (player.shootType == 1) {
-        player.shootType = 2;
-      } else {
+    if (player.tankType == 1) {
+      float e = event.getCount();
+      if (e > 0) {
+        if (player.shootType == 1) {
+          player.shootType = 2;
+        } else {
+          player.shootType = 1;
+        }
+      } else if (e < 0) {
         player.shootType = 1;
+      } else {
+        player.shootType = 2;
       }
-    } else if (e < 0) {
-      player.shootType = 1;
-    } else {
-      player.shootType = 2;
     }
   }
 }
@@ -205,21 +227,25 @@ void keyPressed() {
     if (key == 's' || key == 'S' || keyCode == 40) player.movingBackward = true;
     if (key == 'a' || key == 'A' || keyCode == 37) player.turningLeft = true;
     if (key == 'd' || key == 'D' || keyCode == 39) player.turningRight = true;
-    if (keyCode == 49) player.shootType = 1;
-    if (keyCode == 50) player.shootType = 2;
+    if (player.tankType == 1) {
+      if (keyCode == 49) player.shootType = 1;
+      if (keyCode == 50) player.shootType = 2;
+    }
     if (key == 'p' || key == 'P') pause();
     if (key == 'r' || key == 'R') {
-      if (player.shootType == 1) {
-        if (bulletType == 1) {
-          if (player.ammo < 12 && player.ammo > 0) player.ammo = 0;
+      if (player.tankType == 1) {
+        if (player.shootType == 1) {
+          if (bulletType == 1) {
+            if (player.ammo < 12 && player.ammo > 0) player.ammo = 0;
+          } else {
+            if (player.ammo < 8 && player.ammo > 0) player.ammo = 0;
+          }
         } else {
-          if (player.ammo < 8 && player.ammo > 0) player.ammo = 0;
-        }
-      } else {
-        if (rocketType == 1) {
-          if (player.rocketAmmo < 2 && player.rocketAmmo > 0) player.rocketAmmo = 0;
-        } else {
-          if (player.rocketAmmo < 3 && player.rocketAmmo > 0) player.rocketAmmo = 0;
+          if (rocketType == 1) {
+            if (player.rocketAmmo < 2 && player.rocketAmmo > 0) player.rocketAmmo = 0;
+          } else {
+            if (player.rocketAmmo < 3 && player.rocketAmmo > 0) player.rocketAmmo = 0;
+          }
         }
       }
     }
@@ -252,12 +278,12 @@ void infoPanel() {
     rect(90, 870, 170, 75, 2);
     fill(255);
     textSize(25);
-    text("Health: " + player.health, 75, 860);
+    text("Health: " + player.health, 75, 865);
     if (player.shootType == 1) {
       if (player.ammo > 0) {
-        text("Ammo: " + player.ammo, 65, 880);
+        text("Ammo: " + player.ammo, 65, 885);
       } else {
-        text("Reloading...", 72, 880);
+        text("Reloading...", 72, 885);
       }
       pushMatrix();
       if (player.ammo < 1) {
@@ -275,9 +301,9 @@ void infoPanel() {
       popMatrix();
     } else {
       if (player.rocketAmmo > 0) {
-        text("Rockets: " + player.rocketAmmo, 65, 880);
+        text("Rockets: " + player.rocketAmmo, 65, 885);
       } else {
-        text("Reloading...", 72, 880);
+        text("Reloading...", 72, 885);
       }
       pushMatrix();
       if (player.rocketAmmo < 1) {
@@ -384,8 +410,53 @@ void startScreen() {
       fill(100);
     }
     rect(825, 860, 75, 40, 5);
+  } else {
+    if (bulletType != 1) {
+      fill(65);
+    } else {
+      fill(100);
+    }
+    rect(645, 765, 75, 40, 5);
+
+    if (bulletType != 2) {
+      fill(65);
+    } else {
+      fill(100);
+    }
+    rect(735, 765, 75, 40, 5);
+
+    if (bulletType != 3) {
+      fill(65);
+    } else {
+      fill(100);
+    }
+    rect(825, 765, 75, 40, 5);
+
+    if (armorType != 1) {
+      fill(65);
+    } else {
+      fill(100);
+    }
+    rect(645, 855, 75, 40, 5);
+
+    if (armorType != 2) {
+      fill(65);
+    } else {
+      fill(100);
+    }
+    rect(735, 855, 75, 40, 5);
+
+    if (armorType != 3) {
+      fill(65);
+    } else {
+      fill(100);
+    }
+    rect(825, 855, 75, 40, 5);
   }
   fill(255);
+  if (mouseX > 540 && mouseX < 630 && mouseY > 815 && mouseY < 895) text("IFV description", 180, 800);
+  if (mouseX > 540 && mouseX < 630 && mouseY > 730 && mouseY < 810) text("ABRAMS description", 180, 800);
+
   textSize(100);
   text("Tank Game", 85, 105);
 
@@ -480,6 +551,34 @@ void startScreen() {
     //  image(heavyArmorIcon, 750, 810);
     //}
     //noTint();
+  } else {
+    textSize(25);
+    text("Shell Type:", 640, 745);
+    text("Armor Type:", 640, 835);
+
+    textSize(20);
+    if (bulletType == 1) {
+      text("Default Shell", 760, 745);
+    } else if (bulletType == 2) {
+      text("Armor Piercing", 760, 745);
+    } else {
+      //text("Third shell type", 760, 745);
+    }
+
+    if (armorType == 1) {
+      text("Default Armor", 775, 835);
+    } else if (armorType == 2) {
+      text("Reactive Armor", 775, 835);
+    } else if (armorType == 3) {
+      text("Heavy Armor", 775, 835);
+    }
+
+    if (mouseX > 645 && mouseX < 720 && mouseY > 765 && mouseY < 805) text("f", 180, 830);
+    if (mouseX > 735 && mouseX < 810 && mouseY > 765 && mouseY < 805) text("f", 180, 830);
+    if (mouseX > 825 && mouseX < 900 && mouseY > 765 && mouseY < 805) text("f", 180, 830);
+    if (mouseX > 645 && mouseX < 720 && mouseY > 855 && mouseY < 895) text("f", 180, 830);
+    if (mouseX > 735 && mouseX < 810 && mouseY > 855 && mouseY < 895) text("f", 180, 830);
+    if (mouseX > 825 && mouseX < 900 && mouseY > 855 && mouseY < 895) text("f", 180, 830);
   }
 
   //if (map == 1) {
