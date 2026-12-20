@@ -1,7 +1,7 @@
 class Tank {
-  int health, speed = 0, maxSpeed, ammo, BulletReloadTime, RocketReloadTime, rocketAmmo, shootType = 1, shootDelay, tankType = 1;
-  float x = width/2, y = 850, vx = 0, vy = 0, angle = -HALF_PI, turretAngle = HALF_PI, rotationSpeed, armorProtection, accel, friction;
-  PImage base = loadImage("TankBase.png"), turret = loadImage("TankTurret.png");
+  int health, ammo, BulletReloadTime, RocketReloadTime, rocketAmmo, shootType = 1, shootDelay, tankType = 1;
+  float x = width/2, y = 850, vx = 0, vy = 0, speed, angle = -HALF_PI, turretAngle = HALF_PI, rotationSpeed, armorProtection, accel, friction;
+  PImage base = loadImage("TankBase.png"), turret = loadImage("TankTurret.png"), abramsBase = loadImage("AbramsBase.png"), abramsTurret = loadImage("AbramsTurret.png");
   boolean movingForward = false, movingBackward = false, movingLeft = false, movingRight = false, turningLeft = false, turningRight = false;
 
   // Make the enemy work
@@ -9,6 +9,7 @@ class Tank {
   // Iron out any bugs
   // Remake tank cursor
   // Make ABRAMS
+  // Remake the menu
 
   Tank() {
     smooth(3);
@@ -33,10 +34,12 @@ class Tank {
       pushMatrix();
       translate(x, y);
       rotate(angle - HALF_PI);
-      //image();
+      image(abramsBase, 0, 0);
       pushMatrix();
       rotate(turretAngle - angle + HALF_PI);
-      //image();
+      float pivotOffsetY = 13;
+      abramsTurret.resize(34, 74);
+      image(abramsTurret, 0, pivotOffsetY);
       popMatrix();
       popMatrix();
     }
@@ -71,9 +74,9 @@ class Tank {
       if (turningLeft) angle -= rotationSpeed;
       if (turningRight) angle += rotationSpeed;
       float currentSpeed = sqrt(vx * vx + vy * vy);
-      if (currentSpeed > maxSpeed) {
-        vx = (vx / currentSpeed) * maxSpeed;
-        vy = (vy / currentSpeed) * maxSpeed;
+      if (currentSpeed > speed) {
+        vx = (vx / currentSpeed) * speed;
+        vy = (vy / currentSpeed) * speed;
       }
       x += vx;
       y += vy;
@@ -86,7 +89,11 @@ class Tank {
     float diff = targetAngle - turretAngle;
     while (diff < -PI) diff += TWO_PI;
     while (diff > PI) diff -= TWO_PI;
-    turretAngle += diff * 0.25;
+    if (tankType == 1) {
+      turretAngle += diff * 0.2;
+    } else {
+      turretAngle += diff * 0.1;
+    }
 
     x = constrain(x, 0, width);
     y = constrain(y, 0, height);
@@ -151,47 +158,47 @@ class Tank {
 
       if (armorType == 1) {
         health = 1200;
-        maxSpeed = 4;
+        speed = 3;
         armorProtection = 0.9;
         accel = 0.4;
-        friction = 0.93;
+        friction = 0.92;
       } else if (armorType == 2) {
         health = 925;
-        maxSpeed = 5;
+        speed = 3.;
         armorProtection = 0;
         accel = 0.5;
-        friction = 0.91;
+        friction = 0.89;
       } else if (armorType == 3) {
         health = 1750;
-        maxSpeed = 3;
+        speed = 2.5;
         armorProtection = 0.5;
         accel = 0.35;
-        friction = 0.96;
+        friction = 0.95;
       }
     } else {
       ammo = 1;
       rotationSpeed = 0.025;
       if (bulletType == 1) {
-        BulletReloadTime = 150;
+        BulletReloadTime = 250;
       } else {
-        BulletReloadTime = 180;
+        BulletReloadTime = 285;
       }
 
       if (armorType == 1) {
         health = 1850;
-        maxSpeed = 3;
+        speed = 2;
         armorProtection = 0.5;
         accel = 0.35;
         friction = 0.93;
       } else if (armorType == 2) {
         health = 1400;
-        maxSpeed = 4;
+        speed = 2.5;
         armorProtection = 0.7;
         accel = 0.45;
-        friction = 0.91;
+        friction = 0.9;
       } else if (armorType == 3) {
         health = 2400;
-        maxSpeed = 2;
+        speed = 1.5;
         armorProtection = 0.3;
         accel = 0.25;
         friction = 0.96;
