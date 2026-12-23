@@ -3,13 +3,12 @@ Enemy enemy;
 Barrier mapBarriers;
 
 import processing.sound.*;
-//import processing.video.*;
 
-//Movie defaultBulletSample, armorBulletSample, defaultRocketSample, guidedRocketSample, defaultArmorSample, reactiveArmorSample, heavyArmorSample;
 SoundFile shoot1, shoot2, shoot3, idle, move;
-PImage mouse, reloadMouse, defaultBulletIcon, armorBulletIcon, defaultRocketIcon, guidedRocketIcon, defaultArmorIcon, explosiveArmorIcon, heavyArmorIcon, plazaIcon, plaza, city1Icon, city1, city2Icon, city2;
-int tankOffScreen, menuScreen = 1, bulletType = 1, rocketType = 1, armorType = 1, map = 1, rocketCount, hw = 120;
+PImage mouse, reloadMouse, defaultBulletIcon, armorBulletIcon, defaultRocketIcon, guidedRocketIcon, defaultArmorIcon, explosiveArmorIcon, heavyArmorIcon, city1;
+int tankOffScreen, menuScreen = 1, bulletType = 1, rocketType = 1, armorType = 1, rocketCount;
 boolean play = false, pause = false, particles = true, sound = true;
+float hw = 120;
 
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 ArrayList<Rocket> rockets = new ArrayList<Rocket>();
@@ -22,12 +21,7 @@ void setup() {
   mapBarriers = new Barrier();
   mouse = loadImage("crossHair.png");
   reloadMouse = loadImage("ReloadCrosshair.png");
-  //plazaIcon = loadImage("");
-  //plaza = loadImage("");
-  //city1Icon = loadImage("");
-  //city1 = loadImage("");
-  //city2Icon = loadImage("");
-  //city2 = loadImage("");
+  //city = loadImage("");
   defaultBulletIcon = loadImage("DefaultBulletIcon.png");
   armorBulletIcon = loadImage("ArmorPiercingIcon.png");
   defaultRocketIcon = loadImage("DefaultRocketIcon.png");
@@ -35,20 +29,11 @@ void setup() {
   defaultArmorIcon = loadImage("");
   explosiveArmorIcon = loadImage("");
   heavyArmorIcon = loadImage("");
-
   //shoot1 = new SoundFile(this, "");
   //shoot2 = new SoundFile(this, "");
   //shoot3 = new SoundFile(this, "");
   //idle = new SoundFile(this, "");
   //move = new SoundFile(this, "");
-
-  //defaultBulletSample = new Movie(this, "");
-  //armorBulletSample = new Movie(this, "");
-  //defaultRocketSample = new Movie(this, "");
-  //guidedRocketSample = new Movie(this, "");
-  //defaultArmorSample = new Movie(this, "");
-  //reactiveArmorSample = new Movie(this, "");
-  //heavyArmorSample = new Movie(this, "");
 }
 
 void draw() {
@@ -65,22 +50,14 @@ void draw() {
     }
     if (menuScreen != 1) {
       textSize(25);
-      text("Press E to go back", 150, 750);
+      text("Press E to go back", 150, 205);
     }
   } else {
     noTint();
     noCursor();
     background(255);
-    if (map == 1) {
-      //image(plaza, 0, 0);
-      //mapBarriers.map1();
-    } else if (map == 2) {
-      //image(city1, 0, 0);
-      //mapBarriers.map2();
-    } else if (map == 3) {
-      //image(city2, 0, 0);
-      //mapBarriers.map3();
-    }
+    //image(plaza, 0, 0);
+    //mapBarriers.map();
 
     // add enemies and health packs
 
@@ -105,7 +82,23 @@ void draw() {
       }
     }
 
-    hw = player.health/10;
+    if (player.tankType == 1) {
+      if (armorType == 1) {
+        hw = player.health/10;
+      } else if (armorType == 2) {
+        hw = player.health/7.75;
+      } else {
+        hw = player.health/14.5;
+      }
+    } else {
+      if (armorType == 1) {
+        hw = player.health/15.2;
+      } else if (armorType == 2) {
+        hw = player.health/11.75;
+      } else {
+        hw = player.health/19.7;
+      }
+    }
   }
 
   for (int i = bullets.size() - 1; i >= 0; i--) {
@@ -168,9 +161,9 @@ void mousePressed() {
           armorType = 1;
         }
 
-        if (mouseX > 20 && mouseX < 160 && mouseY > 768 && mouseY < 811) menuScreen = 2;
-        if (mouseX > 20 && mouseX < 168 && mouseY > 817 && mouseY < 857) menuScreen = 3;
-        if (mouseX > 20 && mouseX < 145 && mouseY > 863 && mouseY < 903) menuScreen = 4;
+        if (mouseX > 195 && mouseX < 410 && mouseY > 220 && mouseY < 290) menuScreen = 2;
+        if (mouseX > 195 && mouseX < 420 && mouseY > 300 && mouseY < 360) menuScreen = 3;
+        if (mouseX > 195 && mouseX < 385 && mouseY > 370 && mouseY < 430) menuScreen = 4;
         if (player.tankType == 1) {
           if (mouseX > 645 && mouseX < 720 && mouseY > 753 && mouseY < 778) bulletType = 1;
           if (mouseX > 735 && mouseX < 810 && mouseY > 753 && mouseY < 778) bulletType = 2;
@@ -320,7 +313,6 @@ void infoPanel() {
       }
       popMatrix();
     }
-    // Add tint to bar when health is low
     rectMode(CORNER);
     rect(20, 838, hw, 12);
     fill(255, 0);
@@ -352,9 +344,9 @@ void startScreen() {
   fill(50);
   rect(630, 715, 280, 195, 10);
   fill(100);
-  rect(20, 768, 140, 43, 5);
-  rect(20, 817, 148, 40, 5);
-  rect(20, 863, 125, 40, 5);
+  rect(195, 220, 215, 70, 5);
+  rect(195, 300, 225, 60, 5);
+  rect(195, 370, 190, 60, 5);
 
   textSize(23);
   fill(255);
@@ -457,16 +449,17 @@ void startScreen() {
   if (mouseX > 540 && mouseX < 630 && mouseY > 815 && mouseY < 895) text("IFV description", 180, 800);
   if (mouseX > 540 && mouseX < 630 && mouseY > 730 && mouseY < 810) text("ABRAMS description", 180, 800);
 
-  textSize(100);
-  text("Tank Game", 85, 105);
+  textSize(150);
+  text("Tank Game", 85, 135);
 
-  textSize(40);
-  text("Press ENTER to begin", 205, 145);
-  text("Settings", 21, 800);
-  text("Controls", 21, 850);
-  text("Credits", 21, 896);
-  text("Tank Specs", 680, 700);
-  text("Maps:", 70, 200);
+  textSize(70);
+  text("Press ENTER to begin", 190, 200);
+  text("Tank Specs", 560, 695);
+  
+  textSize(60);
+  text("Settings", 200, 270);
+  text("Controls", 200, 350);
+  text("Credits", 200, 420);
 
   if (player.tankType == 1) {
     textSize(25);
@@ -673,7 +666,7 @@ void creditsScreen() {
   textSize(35);
   text("-Complexity", 260, 295);
   text("-Battlefield Series (Primarly BF6)", 260, 400);
-  text("YouTube - Complexity_628 \nTwitter - Complexity_ \nInstagram - complexity_628", 260, 510);
+  text("YouTube - Complexity_628 \nTwitter - @Complexity_628 \nInstagram - Freaky Frankie", 260, 510);
 }
 
 void pause() {
