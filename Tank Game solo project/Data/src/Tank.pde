@@ -8,7 +8,7 @@ class Tank {
   // Make the maps and make them work
   // Iron out any bugs
   // Remake tank cursor
-  // Make ABRAMS
+  // Make Abrams more detailed
   // Remake the menu
 
   Tank() {
@@ -54,8 +54,16 @@ class Tank {
           if (health > 1200) health = 1200;
         } else if (armorType == 2) {
           if (health > 925) health = 925;
-        } else if (armorType == 3) {
+        } else {
           if (health > 1750) health = 1750;
+        }
+      } else {
+        if (armorType == 1) {
+          if (health > 1850) health = 1850;
+        } else if (armorType == 2) {
+          if (health > 1400) health = 1400;
+        } else {
+          if (health > 2400) health = 2400;
         }
       }
       if (movingForward || movingBackward || movingLeft || movingRight) {
@@ -66,8 +74,7 @@ class Tank {
       if (movingForward) {
         vx += cos(angle) * accel;
         vy += sin(angle) * accel;
-      }
-      if (movingBackward) {
+      } else if (movingBackward) {
         vx -= cos(angle) * accel;
         vy -= sin(angle) * accel;
       }
@@ -168,7 +175,7 @@ class Tank {
         armorProtection = 0;
         accel = 0.5;
         friction = 0.89;
-      } else if (armorType == 3) {
+      } else {
         health = 1750;
         speed = 2.5;
         armorProtection = 0.5;
@@ -196,7 +203,7 @@ class Tank {
         armorProtection = 0.7;
         accel = 0.45;
         friction = 0.9;
-      } else if (armorType == 3) {
+      } else {
         health = 2400;
         speed = 1.5;
         armorProtection = 0.3;
